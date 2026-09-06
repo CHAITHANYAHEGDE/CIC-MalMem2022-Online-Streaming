@@ -1,0 +1,56 @@
+{
+  "LeveragingBagging": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9915,
+    "accuracy": 0.9959819186338523,
+    "windowed_accuracies": [
+      0.979,
+      0.995,
+      0.998,
+      0.998,
+      0.997,
+      0.998,
+      0.999,
+      0.998,
+      0.999,
+      0.9989528795811519
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 1.1591222286224365,
+    "throughput_instances_per_sec": 8588.395385904263,
+    "learner_name": "LeveragingBagging",
+    "configuration": {
+      "ensemble_size": 15,
+      "number_of_jobs": 1,
+      "random_seed": 42
+    }
+  },
+  "AdaptiveRandomForest (4-core)": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9916,
+    "accuracy": 0.996082370668006,
+    "windowed_accuracies": [
+      0.984,
+      0.99,
+      0.995,
+      0.999,
+      0.997,
+      0.997,
+      0.999,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 1.0048778057098389,
+    "throughput_instances_per_sec": 9906.677153614568,
+    "learner_name": "AdaptiveRandomForest (4-core)",
+    "configuration": {
+      "ensemble_size": 15,
+      "number_of_jobs": 4,
+      "random_seed": 42
+    }
+  }
+}
