@@ -77,6 +77,8 @@ Frozen offline artefacts
   Executed research notebook
 ```
 
+> **Note:** The online CapyMOA tree/ensemble experiments do not load the offline SVM `preprocessor.joblib`. The online learners operate directly on the frozen 29-feature stream; the offline `StandardScaler` belongs to the separate offline SVM pipeline.
+
 ---
 
 ## Implemented Components
@@ -122,6 +124,8 @@ Configuration: buffer=500, replay batch=5, replay interval=10, seed=42.
 | AdaptiveRandomForest | 99.61% | 99.72% | +0.11 | 995 |
 | OnlineBagging | 99.53% | 99.53% | 0.00 | 995 |
 
+> **Note:** Online Bagging achieved the same final accuracy in the baseline and replay runs (99.53%), although their window trajectories differ; this equality is reported descriptively and is not interpreted as evidence that replay has no effect.
+
 > Observed differences are descriptive. No statistical significance testing was performed.
 
 ### Concept Drift Detection (ADWIN)
@@ -147,6 +151,8 @@ Configuration: label budget=2,000, uncertainty threshold=0.5, warm-up=100 instan
 | HoeffdingTree | 85.85% | 1,400 | 14.06% |
 | AdaptiveRandomForest | 99.03% | 108 | 1.08% |
 | OnlineBagging | 98.98% | 119 | 1.20% |
+
+> **Note:** The substantially higher accuracy observed for Hoeffding Tree under active learning is an unexpected result. A plausible explanation is reduced exposure to less informative instances after the warm-up period, but the present experiments do not isolate this mechanism through a controlled training-volume ablation. Therefore, no causal improvement claim is made.
 
 > These results measure **label-query behaviour** under the specified warm-up and
 > uncertainty policy. Because label access is deliberately restricted, these results
@@ -270,10 +276,10 @@ It integrates all five JSON result artefacts and provides:
 
 To reproduce any experiment:
 1. Ensure the three external artefacts are available locally.
-2. Update `handoff_dir` in `10_capymoa_streaming.py` to point to them.
+2. Update `HANDOFF_DIR` to point to them (or set the environment variable).
 3. Activate a Python 3.11 environment with the packages listed in `requirements.txt`.
 4. Ensure `JAVA_HOME` in `config.py` points to a valid OpenJDK 21 installation.
-5. Run `python 10_capymoa_streaming.py` to reproduce the Active Learning experiment, or
+5. Run `python run_experiments.py --experiment all` to reproduce the experiments, or
    open the executed notebook to inspect and verify the complete set of frozen
    experimental results and methodology documentation.
 
