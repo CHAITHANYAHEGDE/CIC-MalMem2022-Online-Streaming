@@ -1,0 +1,95 @@
+{
+  "HoeffdingTree": {
+    "total_stream_instances": 9955,
+    "evaluated_instances": 9955,
+    "correct_predictions": 8546,
+    "accuracy": 0.8584630838774485,
+    "windowed_accuracies": [
+      0.019,
+      0.595,
+      0.997,
+      0.998,
+      0.995,
+      0.997,
+      0.999,
+      0.997,
+      0.997,
+      0.9968586387434555
+    ],
+    "queried_instances": 1400,
+    "query_rate": 0.14063284781516824,
+    "label_budget_used": 1400,
+    "remaining_label_budget": 600,
+    "elapsed_time": 0.2983388900756836,
+    "throughput_instances_per_sec": 33368.09357128929,
+    "learner_name": "HoeffdingTree",
+    "active_learning_configuration": {
+      "label_budget": 2000,
+      "uncertainty_threshold": 0.5,
+      "warmup_instances": 100,
+      "random_seed": 42
+    }
+  },
+  "AdaptiveRandomForest": {
+    "total_stream_instances": 9955,
+    "evaluated_instances": 9955,
+    "correct_predictions": 9858,
+    "accuracy": 0.9902561526870919,
+    "windowed_accuracies": [
+      0.974,
+      0.987,
+      0.996,
+      0.995,
+      0.994,
+      0.987,
+      0.993,
+      0.992,
+      0.991,
+      0.993717277486911
+    ],
+    "queried_instances": 108,
+    "query_rate": 0.010848819688598695,
+    "label_budget_used": 108,
+    "remaining_label_budget": 1892,
+    "elapsed_time": 0.4877510070800781,
+    "throughput_instances_per_sec": 20410.003988706485,
+    "learner_name": "AdaptiveRandomForest",
+    "active_learning_configuration": {
+      "label_budget": 2000,
+      "uncertainty_threshold": 0.5,
+      "warmup_instances": 100,
+      "random_seed": 42
+    }
+  },
+  "OnlineBagging": {
+    "total_stream_instances": 9955,
+    "evaluated_instances": 9955,
+    "correct_predictions": 9853,
+    "accuracy": 0.9897538925163235,
+    "windowed_accuracies": [
+      0.979,
+      0.989,
+      0.994,
+      0.992,
+      0.992,
+      0.985,
+      0.992,
+      0.992,
+      0.989,
+      0.993717277486911
+    ],
+    "queried_instances": 119,
+    "query_rate": 0.011953792064289303,
+    "label_budget_used": 119,
+    "remaining_label_budget": 1881,
+    "elapsed_time": 0.5104660987854004,
+    "throughput_instances_per_sec": 19501.784787837743,
+    "learner_name": "OnlineBagging",
+    "active_learning_configuration": {
+      "label_budget": 2000,
+      "uncertainty_threshold": 0.5,
+      "warmup_instances": 100,
+      "random_seed": 42
+    }
+  }
+}

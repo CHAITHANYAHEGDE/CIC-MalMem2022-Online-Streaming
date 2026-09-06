@@ -1,0 +1,85 @@
+{
+  "HoeffdingTree": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 4726,
+    "accuracy": 0.47473631341034656,
+    "windowed_accuracies": [
+      0.019,
+      0.345,
+      0.548,
+      0.591,
+      0.566,
+      0.551,
+      0.55,
+      0.521,
+      0.534,
+      0.5246073298429319
+    ],
+    "elapsed_time": 0.3268930912017822,
+    "throughput_instances_per_sec": 30453.381450802975,
+    "warning_count": 0,
+    "drift_count": 1,
+    "warning_positions": [],
+    "drift_positions": [
+      127
+    ],
+    "learner_name": "HoeffdingTree",
+    "drift_configuration": {
+      "detector_type": "ADWIN"
+    }
+  },
+  "AdaptiveRandomForest": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9916,
+    "accuracy": 0.996082370668006,
+    "windowed_accuracies": [
+      0.984,
+      0.992,
+      0.995,
+      0.999,
+      0.997,
+      0.997,
+      0.999,
+      0.998,
+      1.0,
+      1.0
+    ],
+    "elapsed_time": 0.9293251037597656,
+    "throughput_instances_per_sec": 10712.074773106968,
+    "warning_count": 0,
+    "drift_count": 0,
+    "warning_positions": [],
+    "drift_positions": [],
+    "learner_name": "AdaptiveRandomForest",
+    "drift_configuration": {
+      "detector_type": "ADWIN"
+    }
+  },
+  "OnlineBagging": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9908,
+    "accuracy": 0.9952787543947765,
+    "windowed_accuracies": [
+      0.983,
+      0.993,
+      0.997,
+      0.998,
+      0.996,
+      0.997,
+      0.999,
+      0.997,
+      0.997,
+      0.9958115183246073
+    ],
+    "elapsed_time": 0.6164181232452393,
+    "throughput_instances_per_sec": 16149.752294092506,
+    "warning_count": 0,
+    "drift_count": 0,
+    "warning_positions": [],
+    "drift_positions": [],
+    "learner_name": "OnlineBagging",
+    "drift_configuration": {
+      "detector_type": "ADWIN"
+    }
+  }
+}

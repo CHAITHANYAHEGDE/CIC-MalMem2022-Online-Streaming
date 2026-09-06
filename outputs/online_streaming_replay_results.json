@@ -1,0 +1,92 @@
+{
+  "HoeffdingTree": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 4937,
+    "accuracy": 0.4959316926167755,
+    "windowed_accuracies": [
+      0.052,
+      0.569,
+      0.55,
+      0.587,
+      0.566,
+      0.553,
+      0.525,
+      0.499,
+      0.533,
+      0.5267015706806283
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 0.3581662178039551,
+    "throughput_instances_per_sec": 27794.357773431726,
+    "replay_updates_performed": 995,
+    "replay_instances_trained": 4975,
+    "learner_name": "HoeffdingTree",
+    "replay_configuration": {
+      "buffer_size": 500,
+      "replay_batch_size": 5,
+      "replay_interval": 10,
+      "random_seed": 42
+    }
+  },
+  "AdaptiveRandomForest": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9927,
+    "accuracy": 0.9971873430436966,
+    "windowed_accuracies": [
+      0.987,
+      0.994,
+      0.996,
+      0.999,
+      0.999,
+      0.999,
+      0.999,
+      0.999,
+      1.0,
+      1.0
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 1.0543899536132812,
+    "throughput_instances_per_sec": 9441.478426350026,
+    "replay_updates_performed": 995,
+    "replay_instances_trained": 4975,
+    "learner_name": "AdaptiveRandomForest",
+    "replay_configuration": {
+      "buffer_size": 500,
+      "replay_batch_size": 5,
+      "replay_interval": 10,
+      "random_seed": 42
+    }
+  },
+  "OnlineBagging": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9908,
+    "accuracy": 0.9952787543947765,
+    "windowed_accuracies": [
+      0.982,
+      0.995,
+      0.997,
+      0.998,
+      0.996,
+      0.996,
+      0.998,
+      0.997,
+      0.997,
+      0.9968586387434555
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 0.747920036315918,
+    "throughput_instances_per_sec": 13310.246438958955,
+    "replay_updates_performed": 995,
+    "replay_instances_trained": 4975,
+    "learner_name": "OnlineBagging",
+    "replay_configuration": {
+      "buffer_size": 500,
+      "replay_batch_size": 5,
+      "replay_interval": 10,
+      "random_seed": 42
+    }
+  }
+}

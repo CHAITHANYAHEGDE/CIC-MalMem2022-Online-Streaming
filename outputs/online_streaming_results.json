@@ -1,0 +1,68 @@
+{
+  "HoeffdingTree": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 4726,
+    "accuracy": 0.47473631341034656,
+    "windowed_accuracies": [
+      0.019,
+      0.345,
+      0.548,
+      0.591,
+      0.566,
+      0.551,
+      0.55,
+      0.521,
+      0.534,
+      0.5246073298429319
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 0.30877017974853516,
+    "throughput_instances_per_sec": 32240.80773637995,
+    "learner_name": "HoeffdingTree"
+  },
+  "AdaptiveRandomForest": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9916,
+    "accuracy": 0.996082370668006,
+    "windowed_accuracies": [
+      0.984,
+      0.992,
+      0.995,
+      0.999,
+      0.997,
+      0.997,
+      0.999,
+      0.998,
+      1.0,
+      1.0
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 0.9850180149078369,
+    "throughput_instances_per_sec": 10106.414146071673,
+    "learner_name": "AdaptiveRandomForest"
+  },
+  "OnlineBagging": {
+    "evaluated_instances": 9955,
+    "correct_predictions": 9908,
+    "accuracy": 0.9952787543947765,
+    "windowed_accuracies": [
+      0.983,
+      0.993,
+      0.997,
+      0.998,
+      0.996,
+      0.997,
+      0.999,
+      0.997,
+      0.997,
+      0.9958115183246073
+    ],
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "elapsed_time": 0.6287517547607422,
+    "throughput_instances_per_sec": 15832.957800313668,
+    "learner_name": "OnlineBagging"
+  }
+}
