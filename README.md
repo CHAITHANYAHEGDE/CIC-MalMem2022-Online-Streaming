@@ -41,8 +41,8 @@ CIC-MalMem-2022 malware classification task:
 
 - **Incremental classification** — can streaming learners maintain high accuracy when
   processing one instance at a time without access to the full dataset?
-- **Prequential evaluation** — rigorous test-before-train measurement that prevents
-  data leakage.
+- **Prequential evaluation** — test-before-train measurement that prevents the current
+  instance's label from influencing its prediction.
 - **Ensemble learning** — comparing single-tree vs. ensemble methods under streaming
   constraints.
 - **Experience Replay** — reservoir-sampled historical instances used to augment
@@ -209,7 +209,7 @@ from the current pipeline design.
 ```
 .
 ├── 10_capymoa_streaming.py             # Core streaming pipeline (all evaluators & learners)
-├── 11_concept_drift_detection.py       # Standalone ADWIN/DDM drift monitoring module
+├── 11_concept_drift_detection.py       # Standalone ADWIN/DDM drift-detection utilities
 ├── config.py                           # Project configuration (JAVA_HOME, seed, paths)
 ├── requirements.txt                    # Python package dependencies
 ├── README.md                           # This file
@@ -273,8 +273,9 @@ To reproduce any experiment:
 2. Update `handoff_dir` in `10_capymoa_streaming.py` to point to them.
 3. Activate a Python 3.11 environment with the packages listed in `requirements.txt`.
 4. Ensure `JAVA_HOME` in `config.py` points to a valid OpenJDK 21 installation.
-5. Run `python 10_capymoa_streaming.py` for the Active Learning experiment, or
-   open and execute the notebook for the full experimental suite.
+5. Run `python 10_capymoa_streaming.py` to reproduce the Active Learning experiment, or
+   open the executed notebook to inspect and verify the complete set of frozen
+   experimental results and methodology documentation.
 
 ---
 
