@@ -1,5 +1,5 @@
 capymoa==0.13.0
-numpy
-pandas
+numpy==2.4.6
+pandas==2.3.3
 matplotlib
 scikit-learn

@@ -241,9 +241,8 @@ this repository (large files owned by the offline pipeline):
 | `feature_schema (1).json` | Exact ordered list of 29 selected features + metadata |
 | `test_indices (2).npy` | Row indices defining the frozen 9,955-instance test partition |
 
-The online code locates these artefacts via the `handoff_dir` path variable in the
-`main()` function of `10_capymoa_streaming.py`. Update this path to point to your
-local copy of the offline artefacts before running experiments.
+The online code reads `HANDOFF_DIR` from the environment. Set this variable to the
+directory containing the three frozen offline artefacts before running the experiments.
 
 ---
 
@@ -258,6 +257,10 @@ It integrates all five JSON result artefacts and provides:
 - Result tables and visualisations for all five experiment types
 - Methodology coverage and status table
 - Limitations and reproducibility documentation
+
+> **Note:** Launch Jupyter from the repository root directory so that
+> `pathlib.Path.cwd()` correctly resolves `10_capymoa_streaming.py` when
+> re-running notebook cells.
 
 ---
 
@@ -276,7 +279,11 @@ It integrates all five JSON result artefacts and provides:
 
 To reproduce any experiment:
 1. Ensure the three external artefacts are available locally.
-2. Update `HANDOFF_DIR` to point to them (or set the environment variable).
+2. Set the `HANDOFF_DIR` environment variable to point to the directory containing
+   the three frozen offline artefacts:
+   ```bash
+   export HANDOFF_DIR="/path/to/offline-artefacts"
+   ```
 3. Activate a Python 3.11 environment with the packages listed in `requirements.txt`.
 4. Ensure `JAVA_HOME` in `config.py` points to a valid OpenJDK 21 installation.
 5. Run `python run_experiments.py --experiment all` to reproduce the experiments, or

@@ -83,10 +83,23 @@ PrequentialActiveLearningEvaluator = _capy.PrequentialActiveLearningEvaluator
 PrequentialEvaluator               = _capy.PrequentialEvaluator
 
 # -- Authoritative paths ------------------------------------------------------
-HANDOFF_DIR = os.environ.get(
-    "HANDOFF_DIR",
-    "/Users/chaithanyahegde/Downloads/Final offline cicmalmem",
-)
+# HANDOFF_DIR must be set as an environment variable pointing to the directory
+# that contains the three frozen offline artefacts:
+#   - cleaned_dataset.csv
+#   - feature_schema (1).json
+#   - test_indices (2).npy
+HANDOFF_DIR = os.environ.get("HANDOFF_DIR")
+if not HANDOFF_DIR:
+    raise EnvironmentError(
+        "\n\nHANDOFF_DIR environment variable is not set.\n"
+        "Before running experiments, export the variable to point at the\n"
+        "directory containing the three frozen offline artefacts:\n"
+        "  - cleaned_dataset.csv\n"
+        "  - feature_schema (1).json\n"
+        "  - test_indices (2).npy\n\n"
+        "Example (bash):\n"
+        "  export HANDOFF_DIR=\"/path/to/offline-artefacts\"\n"
+    )
 OUTPUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "outputs")
 
 # -- Fixed methodology constants ----------------------------------------------

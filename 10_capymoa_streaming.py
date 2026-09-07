@@ -20,7 +20,6 @@ import time
 import numpy as np
 import capymoa
 from capymoa.stream import NumpyStream
-from capymoa.evaluation import prequential_evaluation
 from capymoa.classifier import HoeffdingTree, AdaptiveRandomForestClassifier, OnlineBagging
 import random as stdlib_random
 import pandas as pd
@@ -582,7 +581,19 @@ def main():
     import os
     from capymoa.classifier import HoeffdingTree, AdaptiveRandomForestClassifier, OnlineBagging
 
-    handoff_dir = "/Users/chaithanyahegde/Downloads/Final offline cicmalmem"
+    # HANDOFF_DIR must be set as an environment variable pointing to the directory
+    # that contains: cleaned_dataset.csv, feature_schema (1).json, test_indices (2).npy
+    handoff_dir = os.environ.get("HANDOFF_DIR")
+    if not handoff_dir:
+        raise EnvironmentError(
+            "\n\nHANDOFF_DIR environment variable is not set.\n"
+            "Set it to the directory containing the three frozen offline artefacts:\n"
+            "  - cleaned_dataset.csv\n"
+            "  - feature_schema (1).json\n"
+            "  - test_indices (2).npy\n\n"
+            "Example (bash):\n"
+            "  export HANDOFF_DIR=\"/path/to/offline-artefacts\"\n"
+        )
     
     print("Loading authoritative offline artifacts...")
     with open(os.path.join(handoff_dir, "feature_schema (1).json"), "r") as f:
