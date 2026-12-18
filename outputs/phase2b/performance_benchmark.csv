@@ -1,0 +1,13 @@
+learner,mode,repeats,thru_median,thru_iqr,thru_mean,thru_std,total_lat_median_us,total_lat_iqr_us,predict_lat_median_us,train_lat_median_us,elapsed_median_sec
+HoeffdingTree,baseline,5,67155.8,13608.3,61850.6,8141.6,14.89,3.78,10.24,2.64,0.1482
+HoeffdingTree,replay,5,56874.2,10429.9,56100.7,5490.2,17.58,3.39,10.28,3.74,0.1750
+HoeffdingTree_MajorityClass,baseline,5,66908.2,12777.4,61938.4,7138.2,14.95,3.51,10.70,2.22,0.1488
+HoeffdingTree_MajorityClass,replay,5,59982.8,10241.6,56482.8,5929.2,16.67,3.29,10.92,2.90,0.1660
+AdaptiveRandomForest_15_1core,baseline,5,11376.9,778.8,11309.7,410.8,87.90,6.12,19.09,64.37,0.8750
+AdaptiveRandomForest_15_1core,replay,5,9379.2,258.0,9245.2,368.6,106.62,2.96,22.70,84.37,1.0614
+AdaptiveRandomForest_15_4core,baseline,5,9790.0,29.5,9813.6,88.7,102.15,0.31,27.40,71.55,1.0169
+AdaptiveRandomForest_15_4core,replay,5,8409.3,119.8,8394.2,228.1,118.92,1.71,24.41,90.65,1.1838
+OnlineBagging_15_1core,baseline,5,16142.9,609.3,16074.1,460.8,61.95,2.34,21.80,37.72,0.6167
+OnlineBagging_15_1core,replay,5,14524.9,560.3,14346.7,813.1,68.85,2.62,17.09,47.35,0.6854
+LeveragingBagging_15_1core,baseline,5,12937.8,393.3,12942.6,233.7,77.29,2.36,15.57,58.45,0.7695
+LeveragingBagging_15_1core,replay,5,10854.9,685.0,10750.9,559.5,92.12,5.79,19.04,70.72,0.9171

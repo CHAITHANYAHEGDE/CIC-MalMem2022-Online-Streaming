@@ -1,0 +1,8 @@
+learner,repeats,accuracy,macro_f1,abstention_count,process_peak_rss_median_mb,process_peak_rss_min_mb,process_peak_rss_max_mb,ru_maxrss_median_mb,rss_pre_jvm_median_mb,rss_post_jvm_median_mb,rss_jvm_init_delta_median_mb,rss_learner_run_delta_median_mb,python_tracemalloc_peak_median_mb,jvm_heap_peak_median_mb,jvm_heap_post_committed_median_mb,jvm_nonheap_peak_median_mb,elapsed_median_sec,throughput_median_inst_sec,latency_median_us,cpu_total_median_sec,cpu_utilization_median_pct
+HoeffdingTree,3,0.474736,0.322413,5202,565.02,549.52,573.66,565.02,215.97,548.77,332.8,11.95,115.67,40.75,56.0,12.39,0.4104,24257.3,41.22,0.8141,176.7
+HoeffdingTree_MajorityClass,3,0.937519,0.935424,1,553.95,550.55,564.05,553.95,215.69,548.78,332.91,9.42,115.67,28.9,40.0,12.28,0.4953,20099.4,49.75,0.8048,172.5
+AdaptiveRandomForest_10_1core,3,0.996082,0.996024,6,596.91,594.58,609.72,596.91,215.97,533.73,317.83,75.98,115.63,90.46,96.0,13.77,1.351,7368.5,135.71,2.4865,184.0
+AdaptiveRandomForest_15_1core,3,0.996082,0.996024,9,602.19,601.44,602.22,602.19,215.94,541.61,325.67,60.61,115.63,78.71,80.0,13.84,1.7329,5744.8,174.07,3.1967,187.1
+AdaptiveRandomForest_15_4core,3,0.996082,0.996024,9,603.28,596.09,662.3,603.28,216.5,541.39,324.19,62.31,115.63,78.93,80.0,14.38,1.7523,5681.2,176.02,4.1521,230.7
+OnlineBagging_15_1core,3,0.995279,0.995209,12,609.0,603.44,648.45,609.0,216.05,546.27,330.31,62.73,115.63,78.48,84.0,13.18,1.2301,8092.9,123.57,2.3364,189.9
+LeveragingBagging_15_1core,3,0.995982,0.995923,12,602.06,601.95,614.72,602.06,215.98,540.55,324.59,61.52,115.63,78.8,80.0,13.5,1.4447,6890.8,145.12,2.7508,181.1

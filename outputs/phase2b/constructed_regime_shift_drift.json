@@ -1,0 +1,306 @@
+[
+  {
+    "scenario": "RegimeShift_A_Category_Abrupt",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Benign+Spyware [0..2999] -> Benign+Ransomware [3000..5999] -> Benign+Trojan [6000..8999]",
+    "ground_truth_change_points": [
+      3000,
+      6000
+    ],
+    "learner": "HoeffdingTree_MajorityClass",
+    "evaluated_instances": 9000,
+    "overall_accuracy": 0.9192222222222223,
+    "overall_macro_f1": 0.918931455374653,
+    "overall_malware_recall": 0.9791111111111112,
+    "overall_coverage": 0.9998888888888889,
+    "drift_count": 0,
+    "drift_positions": [],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": null,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift_1": {
+        "accuracy": 0.991,
+        "macro_f1": 0.99099955897839,
+        "malware_recall": 0.9899396378269618
+      },
+      "post_shift_1": {
+        "accuracy": 0.996,
+        "macro_f1": 0.9959855479727018,
+        "malware_recall": 1.0
+      },
+      "post_shift_2": {
+        "accuracy": 0.996,
+        "macro_f1": 0.9959935897435899,
+        "malware_recall": 1.0
+      }
+    }
+  },
+  {
+    "scenario": "RegimeShift_A_Category_Abrupt",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Benign+Spyware [0..2999] -> Benign+Ransomware [3000..5999] -> Benign+Trojan [6000..8999]",
+    "ground_truth_change_points": [
+      3000,
+      6000
+    ],
+    "learner": "AdaptiveRandomForest_15",
+    "evaluated_instances": 9000,
+    "overall_accuracy": 0.9968888888888889,
+    "overall_macro_f1": 0.9968888888888889,
+    "overall_malware_recall": 0.9968888888888889,
+    "overall_coverage": 0.9993333333333333,
+    "drift_count": 0,
+    "drift_positions": [],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": null,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift_1": {
+        "accuracy": 0.998,
+        "macro_f1": 0.9979999279974079,
+        "malware_recall": 0.9979879275653923
+      },
+      "post_shift_1": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "malware_recall": 1.0
+      },
+      "post_shift_2": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "malware_recall": 1.0
+      }
+    }
+  },
+  {
+    "scenario": "RegimeShift_A_Category_Abrupt",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Benign+Spyware [0..2999] -> Benign+Ransomware [3000..5999] -> Benign+Trojan [6000..8999]",
+    "ground_truth_change_points": [
+      3000,
+      6000
+    ],
+    "learner": "OnlineBagging_15",
+    "evaluated_instances": 9000,
+    "overall_accuracy": 0.994,
+    "overall_macro_f1": 0.993999970370224,
+    "overall_malware_recall": 0.9962222222222222,
+    "overall_coverage": 0.9985555555555555,
+    "drift_count": 0,
+    "drift_positions": [],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": null,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift_1": {
+        "accuracy": 0.991,
+        "macro_f1": 0.9909999189992709,
+        "malware_recall": 0.993963782696177
+      },
+      "post_shift_1": {
+        "accuracy": 0.996,
+        "macro_f1": 0.9959855479727018,
+        "malware_recall": 1.0
+      },
+      "post_shift_2": {
+        "accuracy": 0.996,
+        "macro_f1": 0.9959935897435899,
+        "malware_recall": 1.0
+      }
+    }
+  },
+  {
+    "scenario": "RegimeShift_A_Category_Abrupt",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Benign+Spyware [0..2999] -> Benign+Ransomware [3000..5999] -> Benign+Trojan [6000..8999]",
+    "ground_truth_change_points": [
+      3000,
+      6000
+    ],
+    "learner": "AdaptiveRandomForest_15_Replay",
+    "evaluated_instances": 9000,
+    "overall_accuracy": 0.9957777777777778,
+    "overall_macro_f1": 0.9957777702715915,
+    "overall_malware_recall": 0.9971111111111111,
+    "overall_coverage": 0.9991111111111111,
+    "drift_count": 0,
+    "drift_positions": [],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": null,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift_1": {
+        "accuracy": 0.996,
+        "macro_f1": 0.995999935998976,
+        "malware_recall": 0.9979879275653923
+      },
+      "post_shift_1": {
+        "accuracy": 0.998,
+        "macro_f1": 0.9979922823332892,
+        "malware_recall": 1.0
+      },
+      "post_shift_2": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "malware_recall": 1.0
+      }
+    }
+  },
+  {
+    "scenario": "RegimeShift_B_ServiceMasking_FeatureShift",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Clean test stream [0..2999] -> Malware svcscan.nservices & kernel_drivers masked to Benign distribution [3000..5999]",
+    "ground_truth_change_points": [
+      3000
+    ],
+    "learner": "HoeffdingTree_MajorityClass",
+    "evaluated_instances": 6000,
+    "overall_accuracy": 0.8845,
+    "overall_macro_f1": 0.878038904298935,
+    "overall_malware_recall": 0.9789227166276346,
+    "overall_coverage": 0.9998333333333334,
+    "drift_count": 3,
+    "drift_positions": [
+      3039,
+      3071,
+      3103
+    ],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": 39,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift": {
+        "accuracy": 0.997,
+        "macro_f1": 0.9969678317267895,
+        "malware_recall": 0.9981851179673321
+      },
+      "immediate_post_shift": {
+        "accuracy": 0.878,
+        "macro_f1": 0.877999511998048,
+        "malware_recall": 0.7829181494661922
+      },
+      "recovery": {
+        "accuracy": 0.984,
+        "macro_f1": 0.9837582579107436,
+        "malware_recall": 1.0
+      }
+    }
+  },
+  {
+    "scenario": "RegimeShift_B_ServiceMasking_FeatureShift",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Clean test stream [0..2999] -> Malware svcscan.nservices & kernel_drivers masked to Benign distribution [3000..5999]",
+    "ground_truth_change_points": [
+      3000
+    ],
+    "learner": "AdaptiveRandomForest_15",
+    "evaluated_instances": 6000,
+    "overall_accuracy": 0.9933333333333333,
+    "overall_macro_f1": 0.9931967968251718,
+    "overall_malware_recall": 0.9967798594847775,
+    "overall_coverage": 0.9985,
+    "drift_count": 0,
+    "drift_positions": [],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": null,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift": {
+        "accuracy": 0.995,
+        "macro_f1": 0.9949442604717005,
+        "malware_recall": 0.9981851179673321
+      },
+      "immediate_post_shift": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "malware_recall": 1.0
+      },
+      "recovery": {
+        "accuracy": 0.997,
+        "macro_f1": 0.9969639284337211,
+        "malware_recall": 1.0
+      }
+    }
+  },
+  {
+    "scenario": "RegimeShift_B_ServiceMasking_FeatureShift",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Clean test stream [0..2999] -> Malware svcscan.nservices & kernel_drivers masked to Benign distribution [3000..5999]",
+    "ground_truth_change_points": [
+      3000
+    ],
+    "learner": "OnlineBagging_15",
+    "evaluated_instances": 6000,
+    "overall_accuracy": 0.992,
+    "overall_macro_f1": 0.991841614925131,
+    "overall_malware_recall": 0.9935597189695551,
+    "overall_coverage": 0.9983333333333333,
+    "drift_count": 0,
+    "drift_positions": [],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": null,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift": {
+        "accuracy": 0.997,
+        "macro_f1": 0.9969678317267895,
+        "malware_recall": 0.9981851179673321
+      },
+      "immediate_post_shift": {
+        "accuracy": 0.982,
+        "macro_f1": 0.9817795323413301,
+        "malware_recall": 0.9715302491103203
+      },
+      "recovery": {
+        "accuracy": 0.997,
+        "macro_f1": 0.9969639284337211,
+        "malware_recall": 1.0
+      }
+    }
+  },
+  {
+    "scenario": "RegimeShift_B_ServiceMasking_FeatureShift",
+    "scenario_type": "CONSTRUCTED_REGIME_SHIFT_NOT_CHRONOLOGICAL",
+    "description": "CONSTRUCTED: Clean test stream [0..2999] -> Malware svcscan.nservices & kernel_drivers masked to Benign distribution [3000..5999]",
+    "ground_truth_change_points": [
+      3000
+    ],
+    "learner": "AdaptiveRandomForest_15_Replay",
+    "evaluated_instances": 6000,
+    "overall_accuracy": 0.996,
+    "overall_macro_f1": 0.9959192538219588,
+    "overall_malware_recall": 0.9982435597189696,
+    "overall_coverage": 0.9995,
+    "drift_count": 0,
+    "drift_positions": [],
+    "false_alarms_before_first_shift": 0,
+    "first_shift_detection_delay": null,
+    "index_convention": "0-based",
+    "reset_on_drift": false,
+    "slice_metrics": {
+      "pre_shift": {
+        "accuracy": 0.998,
+        "macro_f1": 0.9979781314699794,
+        "malware_recall": 1.0
+      },
+      "immediate_post_shift": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "malware_recall": 1.0
+      },
+      "recovery": {
+        "accuracy": 0.999,
+        "macro_f1": 0.9989884184022877,
+        "malware_recall": 1.0
+      }
+    }
+  }
+]

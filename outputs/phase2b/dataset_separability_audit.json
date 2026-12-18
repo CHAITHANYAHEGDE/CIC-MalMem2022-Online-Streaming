@@ -1,0 +1,420 @@
+{
+  "svcscan_nservices_analysis": {
+    "full_58062_by_class": {
+      "Benign": {
+        "count": 29231,
+        "nunique": 8,
+        "min": 388.0,
+        "p5": 392.0,
+        "median": 395.0,
+        "p95": 395.0,
+        "max": 395.0,
+        "mean": 394.2054325886901,
+        "std": 1.3526292145901293
+      },
+      "Malware": {
+        "count": 28831,
+        "nunique": 29,
+        "min": 94.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 395.0,
+        "mean": 388.4890569179009,
+        "std": 4.814831035459161
+      }
+    },
+    "test_9955_by_class": {
+      "Benign": {
+        "count": 4385,
+        "nunique": 8,
+        "min": 388.0,
+        "p5": 392.0,
+        "median": 395.0,
+        "p95": 395.0,
+        "max": 395.0,
+        "mean": 394.2015963511973,
+        "std": 1.3560647789313813
+      },
+      "Malware": {
+        "count": 5570,
+        "nunique": 15,
+        "min": 94.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 392.0,
+        "mean": 388.4619389587074,
+        "std": 6.161244365783411
+      }
+    },
+    "full_58062_by_category": {
+      "Benign": {
+        "count": 29231,
+        "nunique": 8,
+        "min": 388.0,
+        "p5": 392.0,
+        "median": 395.0,
+        "p95": 395.0,
+        "max": 395.0,
+        "mean": 394.2054325886901,
+        "std": 1.3526292145901293
+      },
+      "Ransomware-Ako": {
+        "count": 2000,
+        "nunique": 12,
+        "min": 94.0,
+        "p5": 387.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.2455,
+        "std": 9.05699974451728
+      },
+      "Ransomware-Conti": {
+        "count": 1988,
+        "nunique": 16,
+        "min": 304.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 395.0,
+        "mean": 388.1353118712274,
+        "std": 6.566779837687434
+      },
+      "Ransomware-Maze": {
+        "count": 1754,
+        "nunique": 7,
+        "min": 307.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.65450399087797,
+        "std": 3.3136676476707287
+      },
+      "Ransomware-Pysa": {
+        "count": 1659,
+        "nunique": 7,
+        "min": 304.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.70102471368295,
+        "std": 3.2508427280774526
+      },
+      "Ransomware-Shade": {
+        "count": 2128,
+        "nunique": 16,
+        "min": 116.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 390.0,
+        "mean": 387.7843045112782,
+        "std": 8.896098672418757
+      },
+      "Spyware-180solutions": {
+        "count": 2000,
+        "nunique": 7,
+        "min": 199.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.4555,
+        "std": 4.695001732761694
+      },
+      "Spyware-CWS": {
+        "count": 2000,
+        "nunique": 9,
+        "min": 269.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.5305,
+        "std": 4.892140254340023
+      },
+      "Spyware-Gator": {
+        "count": 1995,
+        "nunique": 7,
+        "min": 378.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 390.0,
+        "mean": 388.68621553884714,
+        "std": 1.4931422856898444
+      },
+      "Spyware-TIBS": {
+        "count": 1410,
+        "nunique": 4,
+        "min": 378.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 387.5787234042553,
+        "std": 2.299406178492373
+      },
+      "Spyware-Transponder": {
+        "count": 2410,
+        "nunique": 6,
+        "min": 105.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 392.0,
+        "mean": 388.6630705394191,
+        "std": 5.9767229844661705
+      },
+      "Trojan-Emotet": {
+        "count": 1967,
+        "nunique": 6,
+        "min": 349.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.5846466700559,
+        "std": 2.126428229203864
+      },
+      "Trojan-Reconyc": {
+        "count": 1570,
+        "nunique": 5,
+        "min": 378.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 392.0,
+        "mean": 388.74585987261145,
+        "std": 1.4154744556023253
+      },
+      "Trojan-Refroso": {
+        "count": 2000,
+        "nunique": 7,
+        "min": 378.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 390.0,
+        "mean": 388.8125,
+        "std": 1.1326893848806523
+      },
+      "Trojan-Scar": {
+        "count": 2000,
+        "nunique": 4,
+        "min": 378.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.7365,
+        "std": 1.3914150235943055
+      },
+      "Trojan-Zeus": {
+        "count": 1950,
+        "nunique": 4,
+        "min": 378.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.8841025641026,
+        "std": 0.9172558119017351
+      }
+    },
+    "test_9955_by_category": {
+      "Benign": {
+        "count": 4385,
+        "nunique": 8,
+        "min": 388.0,
+        "p5": 392.0,
+        "median": 395.0,
+        "p95": 395.0,
+        "max": 395.0,
+        "mean": 394.2015963511973,
+        "std": 1.3560647789313813
+      },
+      "Ransomware-Ako": {
+        "count": 2000,
+        "nunique": 12,
+        "min": 94.0,
+        "p5": 387.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.2455,
+        "std": 9.05699974451728
+      },
+      "Spyware-180solutions": {
+        "count": 2000,
+        "nunique": 7,
+        "min": 199.0,
+        "p5": 385.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 389.0,
+        "mean": 388.4555,
+        "std": 4.695001732761695
+      },
+      "Trojan-Reconyc": {
+        "count": 1570,
+        "nunique": 5,
+        "min": 378.0,
+        "p5": 389.0,
+        "median": 389.0,
+        "p95": 389.0,
+        "max": 392.0,
+        "mean": 388.74585987261145,
+        "std": 1.4154744556023253
+      }
+    },
+    "full_value_distribution_malware_top5": {
+      "389": 26820,
+      "385": 1403,
+      "378": 362,
+      "392": 71,
+      "387": 64
+    },
+    "full_value_distribution_benign_top5": {
+      "395": 21455,
+      "392": 7238,
+      "393": 224,
+      "394": 170,
+      "388": 85
+    },
+    "threshold_391_on_full_58062": {
+      "rule": "Malware if value <= 391.0",
+      "accuracy": 0.9962281698873617,
+      "malware_recall": 0.9973986334154209,
+      "benign_recall": 0.995073723102186,
+      "confusion_matrix_2x2": [
+        [
+          29087,
+          144
+        ],
+        [
+          75,
+          28756
+        ]
+      ]
+    },
+    "threshold_391_on_test_9955": {
+      "rule": "Malware if value <= 391.0",
+      "accuracy": 0.9967855349070819,
+      "malware_recall": 0.9983842010771993,
+      "benign_recall": 0.9947548460661345,
+      "confusion_matrix_2x2": [
+        [
+          4362,
+          23
+        ],
+        [
+          9,
+          5561
+        ]
+      ]
+    },
+    "interpretation": "Legitimate Volatility 3 service-count telemetry coupled with homogeneous Windows VM capture baselines in CIC-MalMem-2022: 93.02% (26,820/28,831) of Malware snapshots report exactly svcscan.nservices=389, while 99.51% (29,087/29,231) of Benign snapshots report >=392 (dominated by 395 and 392). This reflects controlled sandbox capture homogeneity rather than target leakage, and features must NOT be removed artificially to suppress accuracy."
+  },
+  "top_10_discriminative_features_test": [
+    {
+      "feature": "svcscan.nservices",
+      "test_roc_auc": 0.99689939793936,
+      "test_best_1split_acc": 0.9975891511803114,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "svcscan.kernel_drivers",
+      "test_roc_auc": 0.9949316361269138,
+      "test_best_1split_acc": 0.9966850828729282,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "dlllist.avg_dlls_per_proc",
+      "test_roc_auc": 0.9990069991340644,
+      "test_best_1split_acc": 0.9930688096433953,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "handles.nmutant",
+      "test_roc_auc": 0.989927552104551,
+      "test_best_1split_acc": 0.9884480160723255,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "handles.avg_handles_per_proc",
+      "test_roc_auc": 0.9832377392326133,
+      "test_best_1split_acc": 0.9812154696132597,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "handles.nsection",
+      "test_roc_auc": 0.9842420811932305,
+      "test_best_1split_acc": 0.980110497237569,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "handles.nkey",
+      "test_roc_auc": 0.9795684447346819,
+      "test_best_1split_acc": 0.977197388247112,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "dlllist.ndlls",
+      "test_roc_auc": 0.9793113867456585,
+      "test_best_1split_acc": 0.9759919638372677,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "handles.nsemaphore",
+      "test_roc_auc": 0.9851470964545773,
+      "test_best_1split_acc": 0.9752887995981918,
+      "direction": "lower_in_malware"
+    },
+    {
+      "feature": "ldrmodules.not_in_mem",
+      "test_roc_auc": 0.9793368939730475,
+      "test_best_1split_acc": 0.9645404319437468,
+      "direction": "lower_in_malware"
+    }
+  ],
+  "duplicate_and_collision_audit_29_features": {
+    "internal_test_29feat_duplicates_extra_rows": 14,
+    "internal_test_29feat_total_rows_involved": 26,
+    "internal_test_29feat_by_category": {
+      "Trojan-Reconyc": 11,
+      "Spyware-180solutions": 10,
+      "Benign": 5
+    },
+    "internal_test_55feat_duplicates": 3,
+    "train_test_unique_29feat_collisions": 28,
+    "train_test_colliding_test_rows": 31,
+    "train_test_colliding_test_rows_by_category": {
+      "Spyware-180solutions": 15,
+      "Benign": 7,
+      "Ransomware-Ako": 7,
+      "Trojan-Reconyc": 2
+    },
+    "train_test_colliding_train_rows": 44,
+    "train_test_colliding_rows_also_matching_55_features": 2,
+    "val_test_unique_29feat_collisions": 11,
+    "train_val_unique_29feat_collisions": 32,
+    "online_streaming_implication": "Online streaming learners never train on train_indices (39,312), so the 28 cross-split 29-feature collisions do not leak into online models; 26 of 31 colliding test rows differ on the excluded 26 features (5 match across all 55 features). Within the 9,955 test stream, 14 extra rows (0.14%) repeat an already-seen 29-feature profile."
+  },
+  "offline_scaler_fit_audit": {
+    "max_mean_diff_vs_train_indices": 0.0,
+    "max_std_diff_vs_train_indices": 0.0,
+    "max_mean_diff_vs_full_dataset": 50.33305994499415,
+    "conclusion": "VERIFIED: preprocessor.joblib StandardScaler parameters match train_indices (39,312 rows) to 0.00e+00 floating-point tolerance and were NOT fitted on full dataset or test_indices."
+  },
+  "offline_feature_selection_provenance": {
+    "status": "UNVERIFIED_FROM_CODE",
+    "in_online_repo": false,
+    "sibling_offline_repo_checked": true,
+    "evidence": "Sibling repo 03_feature_engineering_and_selection.py implements an older 14-feature MI selector (returning config.SELECTED_14_FEATURES), not the 29-feature schema in feature_schema (1).json. Therefore, while preprocessor.joblib and split_audit (3).json confirm train-only scaling and zero family/row overlap, the exact script that selected the 29 features cannot be independently audited in either repository."
+  }
+}

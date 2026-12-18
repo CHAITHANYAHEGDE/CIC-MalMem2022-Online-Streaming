@@ -1,0 +1,1813 @@
+{
+  "metadata": {
+    "timestamp_local": "2026-12-18 10:04:15 IST",
+    "hardware": {
+      "cpu": "Apple M3",
+      "logical_cores": 8,
+      "system_ram_gb": 16.0,
+      "architecture": "arm64"
+    },
+    "software": {
+      "os": "macOS-26.6.2-arm64-arm-64bit",
+      "python": "3.11.15",
+      "capymoa": "0.13.0",
+      "psutil": "7.2.2",
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "jvm": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      }
+    },
+    "protocol": {
+      "stream": "Frozen test_indices (2).npy (N=9,955, raw 29 features, seed=42)",
+      "evaluation": "Strict per-record predict -> evaluate -> train (isolated fresh subprocess per trial; cold JVM startup included before timed loop)",
+      "repeats_per_learner": 3
+    },
+    "measurement_notes": [
+      "JPype embeds the HotSpot JVM in-process inside the Python PID, so OS RSS reflects Python + native C libraries + JVM Heap + JVM Metaspace/CodeCache/Threads together.",
+      "ru_maxrss on macOS Darwin is reported in bytes and converted by 1024^2 to MiB (verified within 1-2 MiB of 10 ms psutil RSS peak sampling).",
+      "tracemalloc tracks CPython dynamic heap allocations only (excluding NumPy C buffers before tracemalloc or JVM native allocations).",
+      "JVM MemoryPoolMXBean peak usage resets immediately before learner creation/stream loop, separating cold JVM startup footprint from per-learner heap peak.",
+      "Cold JVM subprocess execution tests single-pass startup+stream throughput; steady-state JIT-warmed throughput is separately reported in outputs/phase2b/performance_benchmark.csv."
+    ]
+  },
+  "summaries": [
+    {
+      "learner": "HoeffdingTree",
+      "repeats": 3,
+      "evaluated_instances": 9955,
+      "accuracy": 0.47473631341034656,
+      "macro_f1": 0.32241292961637774,
+      "abstention_count": 5202,
+      "process_peak_rss_mb": {
+        "median": 565.015625,
+        "min": 549.515625,
+        "max": 573.65625,
+        "mean": 562.7291666666666
+      },
+      "ru_maxrss_mb": {
+        "median": 565.015625,
+        "min": 549.515625,
+        "max": 573.65625,
+        "mean": 562.7291666666666
+      },
+      "rss_pre_jvm_mb": {
+        "median": 215.96875,
+        "min": 215.84375,
+        "max": 215.984375,
+        "mean": 215.93229166666666
+      },
+      "rss_post_jvm_mb": {
+        "median": 548.765625,
+        "min": 540.3125,
+        "max": 561.703125,
+        "mean": 550.2604166666666
+      },
+      "rss_jvm_init_delta_mb": {
+        "median": 332.796875,
+        "min": 324.46875,
+        "max": 345.71875,
+        "mean": 334.328125
+      },
+      "rss_learner_run_delta_mb": {
+        "median": 11.953125,
+        "min": 9.203125,
+        "max": 16.25,
+        "mean": 12.46875
+      },
+      "python_tracemalloc_peak_mb": {
+        "median": 115.67291736602783,
+        "min": 115.67174243927002,
+        "max": 115.67395210266113,
+        "mean": 115.67287063598633
+      },
+      "jvm_heap_peak_mb": {
+        "median": 40.750511169433594,
+        "min": 28.895172119140625,
+        "max": 40.972938537597656,
+        "mean": 36.87287394205729
+      },
+      "jvm_heap_post_used_mb": {
+        "median": 24.972938537597656,
+        "min": 20.645721435546875,
+        "max": 28.750511169433594,
+        "mean": 24.789723714192707
+      },
+      "jvm_heap_post_committed_mb": {
+        "median": 56.0,
+        "min": 40.0,
+        "max": 56.0,
+        "mean": 50.666666666666664
+      },
+      "jvm_nonheap_peak_mb": {
+        "median": 12.38653564453125,
+        "min": 12.355033874511719,
+        "max": 12.490547180175781,
+        "mean": 12.41070556640625
+      },
+      "jvm_nonheap_post_used_mb": {
+        "median": 12.35235595703125,
+        "min": 12.139823913574219,
+        "max": 12.408027648925781,
+        "mean": 12.300069173177084
+      },
+      "elapsed_time_sec": {
+        "median": 0.4103917079992243,
+        "min": 0.4076294999977108,
+        "max": 0.47909208400233183,
+        "mean": 0.432371097333089
+      },
+      "throughput_inst_sec": {
+        "median": 24257.312723333132,
+        "min": 20778.886423745516,
+        "max": 24421.686850573635,
+        "mean": 23152.628665884095
+      },
+      "latency_us": {
+        "median": 41.22468186832992,
+        "min": 40.94721245582228,
+        "max": 48.125774384965524,
+        "mean": 43.43255623637257
+      },
+      "cpu_total_sec": {
+        "median": 0.8140928320000003,
+        "min": 0.6707142399999999,
+        "max": 0.8463477279999995,
+        "mean": 0.7770515999999997
+      },
+      "cpu_utilization_pct": {
+        "median": 176.65658779615322,
+        "min": 164.5401620843846,
+        "max": 198.36970780158623,
+        "mean": 179.85548589404138
+      }
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "repeats": 3,
+      "evaluated_instances": 9955,
+      "accuracy": 0.9375188347564039,
+      "macro_f1": 0.9354240028927331,
+      "abstention_count": 1,
+      "process_peak_rss_mb": {
+        "median": 553.953125,
+        "min": 550.546875,
+        "max": 564.046875,
+        "mean": 556.1822916666666
+      },
+      "ru_maxrss_mb": {
+        "median": 553.953125,
+        "min": 550.546875,
+        "max": 564.046875,
+        "mean": 556.1822916666666
+      },
+      "rss_pre_jvm_mb": {
+        "median": 215.6875,
+        "min": 215.65625,
+        "max": 215.875,
+        "mean": 215.73958333333334
+      },
+      "rss_post_jvm_mb": {
+        "median": 548.78125,
+        "min": 540.421875,
+        "max": 554.625,
+        "mean": 547.9427083333334
+      },
+      "rss_jvm_init_delta_mb": {
+        "median": 332.90625,
+        "min": 324.734375,
+        "max": 338.96875,
+        "mean": 332.203125
+      },
+      "rss_learner_run_delta_mb": {
+        "median": 9.421875,
+        "min": 5.171875,
+        "max": 10.125,
+        "mean": 8.239583333333334
+      },
+      "python_tracemalloc_peak_mb": {
+        "median": 115.6723804473877,
+        "min": 115.67220973968506,
+        "max": 115.67363357543945,
+        "mean": 115.67274125417073
+      },
+      "jvm_heap_peak_mb": {
+        "median": 28.8983154296875,
+        "min": 28.764205932617188,
+        "max": 40.72614288330078,
+        "mean": 32.79622141520182
+      },
+      "jvm_heap_post_used_mb": {
+        "median": 20.72614288330078,
+        "min": 20.6434326171875,
+        "max": 24.63348388671875,
+        "mean": 22.001019795735676
+      },
+      "jvm_heap_post_committed_mb": {
+        "median": 40.0,
+        "min": 40.0,
+        "max": 56.0,
+        "mean": 45.333333333333336
+      },
+      "jvm_nonheap_peak_mb": {
+        "median": 12.280014038085938,
+        "min": 12.243515014648438,
+        "max": 12.324813842773438,
+        "mean": 12.282780965169271
+      },
+      "jvm_nonheap_post_used_mb": {
+        "median": 12.120468139648438,
+        "min": 12.067855834960938,
+        "max": 12.247787475585938,
+        "mean": 12.145370483398438
+      },
+      "elapsed_time_sec": {
+        "median": 0.4952895829992485,
+        "min": 0.4253335829998832,
+        "max": 0.4995577499939827,
+        "mean": 0.4733936386643715
+      },
+      "throughput_inst_sec": {
+        "median": 20099.35266499458,
+        "min": 19927.62598542393,
+        "max": 23405.1586751915,
+        "mean": 21144.045775203336
+      },
+      "latency_us": {
+        "median": 49.75284610740819,
+        "min": 42.725623606216296,
+        "max": 50.181592164136894,
+        "mean": 47.5533539592538
+      },
+      "cpu_total_sec": {
+        "median": 0.8048343039999999,
+        "min": 0.7336049600000003,
+        "max": 0.8892646399999999,
+        "mean": 0.8092346346666668
+      },
+      "cpu_utilization_pct": {
+        "median": 172.47755392975913,
+        "min": 161.10936203265675,
+        "max": 179.54438585504212,
+        "mean": 171.043767272486
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_10_1core",
+      "repeats": 3,
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960244107294431,
+      "abstention_count": 6,
+      "process_peak_rss_mb": {
+        "median": 596.90625,
+        "min": 594.578125,
+        "max": 609.71875,
+        "mean": 600.4010416666666
+      },
+      "ru_maxrss_mb": {
+        "median": 596.90625,
+        "min": 594.578125,
+        "max": 609.71875,
+        "mean": 600.4010416666666
+      },
+      "rss_pre_jvm_mb": {
+        "median": 215.96875,
+        "min": 215.90625,
+        "max": 215.984375,
+        "mean": 215.953125
+      },
+      "rss_post_jvm_mb": {
+        "median": 533.734375,
+        "min": 480.359375,
+        "max": 541.0625,
+        "mean": 518.3854166666666
+      },
+      "rss_jvm_init_delta_mb": {
+        "median": 317.828125,
+        "min": 264.390625,
+        "max": 325.078125,
+        "mean": 302.4322916666667
+      },
+      "rss_learner_run_delta_mb": {
+        "median": 75.984375,
+        "min": 55.84375,
+        "max": 114.21875,
+        "mean": 82.015625
+      },
+      "python_tracemalloc_peak_mb": {
+        "median": 115.63192558288574,
+        "min": 115.62877750396729,
+        "max": 115.6382703781128,
+        "mean": 115.6329911549886
+      },
+      "jvm_heap_peak_mb": {
+        "median": 90.455322265625,
+        "min": 74.15876007080078,
+        "max": 110.88922882080078,
+        "mean": 91.83443705240886
+      },
+      "jvm_heap_post_used_mb": {
+        "median": 50.06383514404297,
+        "min": 26.050819396972656,
+        "max": 58.02117156982422,
+        "mean": 44.71194203694662
+      },
+      "jvm_heap_post_committed_mb": {
+        "median": 96.0,
+        "min": 80.0,
+        "max": 96.0,
+        "mean": 90.66666666666667
+      },
+      "jvm_nonheap_peak_mb": {
+        "median": 13.766883850097656,
+        "min": 13.538543701171875,
+        "max": 13.829605102539062,
+        "mean": 13.711677551269531
+      },
+      "jvm_nonheap_post_used_mb": {
+        "median": 13.680091857910156,
+        "min": 13.416229248046875,
+        "max": 13.742813110351562,
+        "mean": 13.613044738769531
+      },
+      "elapsed_time_sec": {
+        "median": 1.3510279999973136,
+        "min": 1.1899966249984573,
+        "max": 1.386694875000103,
+        "mean": 1.309239833331958
+      },
+      "throughput_inst_sec": {
+        "median": 7368.463125871406,
+        "min": 7178.940500518733,
+        "max": 8365.569944379386,
+        "mean": 7637.657856923175
+      },
+      "latency_us": {
+        "median": 135.71351079832382,
+        "min": 119.53758161712278,
+        "max": 139.29632094425946,
+        "mean": 131.51580445323535
+      },
+      "cpu_total_sec": {
+        "median": 2.4865317119999997,
+        "min": 2.3386341120000003,
+        "max": 2.502166112,
+        "mean": 2.4424439786666667
+      },
+      "cpu_utilization_pct": {
+        "median": 184.04738554677948,
+        "min": 180.44100090871208,
+        "max": 196.52443232795153,
+        "mean": 187.00427292781436
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "repeats": 3,
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "process_peak_rss_mb": {
+        "median": 602.1875,
+        "min": 601.4375,
+        "max": 602.21875,
+        "mean": 601.9479166666666
+      },
+      "ru_maxrss_mb": {
+        "median": 602.1875,
+        "min": 601.4375,
+        "max": 602.21875,
+        "mean": 601.9479166666666
+      },
+      "rss_pre_jvm_mb": {
+        "median": 215.9375,
+        "min": 215.890625,
+        "max": 216.125,
+        "mean": 215.984375
+      },
+      "rss_post_jvm_mb": {
+        "median": 541.609375,
+        "min": 541.234375,
+        "max": 541.625,
+        "mean": 541.4895833333334
+      },
+      "rss_jvm_init_delta_mb": {
+        "median": 325.671875,
+        "min": 325.109375,
+        "max": 325.734375,
+        "mean": 325.5052083333333
+      },
+      "rss_learner_run_delta_mb": {
+        "median": 60.609375,
+        "min": 59.8125,
+        "max": 60.953125,
+        "mean": 60.458333333333336
+      },
+      "python_tracemalloc_peak_mb": {
+        "median": 115.63280487060547,
+        "min": 115.6309700012207,
+        "max": 115.63400363922119,
+        "mean": 115.63259283701579
+      },
+      "jvm_heap_peak_mb": {
+        "median": 78.71443176269531,
+        "min": 78.70325469970703,
+        "max": 78.8812026977539,
+        "mean": 78.76629638671875
+      },
+      "jvm_heap_post_used_mb": {
+        "median": 58.71443176269531,
+        "min": 30.881202697753906,
+        "max": 62.70325469970703,
+        "mean": 50.76629638671875
+      },
+      "jvm_heap_post_committed_mb": {
+        "median": 80.0,
+        "min": 80.0,
+        "max": 80.0,
+        "mean": 80.0
+      },
+      "jvm_nonheap_peak_mb": {
+        "median": 13.843116760253906,
+        "min": 13.823699951171875,
+        "max": 13.942611694335938,
+        "mean": 13.86980946858724
+      },
+      "jvm_nonheap_post_used_mb": {
+        "median": 13.759254455566406,
+        "min": 13.736907958984375,
+        "max": 13.856430053710938,
+        "mean": 13.784197489420572
+      },
+      "elapsed_time_sec": {
+        "median": 1.732865292004135,
+        "min": 1.6699629170034314,
+        "max": 1.797524583998893,
+        "mean": 1.733450931002153
+      },
+      "throughput_inst_sec": {
+        "median": 5744.820469274103,
+        "min": 5538.171821746907,
+        "max": 5961.210215292191,
+        "mean": 5748.0675021044
+      },
+      "latency_us": {
+        "median": 174.06984349614615,
+        "min": 167.75117197422716,
+        "max": 180.5650009039571,
+        "mean": 174.1286721247768
+      },
+      "cpu_total_sec": {
+        "median": 3.1967078720000006,
+        "min": 3.128341983999999,
+        "max": 3.2420175040000005,
+        "mean": 3.1890224533333336
+      },
+      "cpu_utilization_pct": {
+        "median": 187.08999014288437,
+        "min": 177.83945212523275,
+        "max": 187.3300270411676,
+        "mean": 184.08648976976156
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "repeats": 3,
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "process_peak_rss_mb": {
+        "median": 603.28125,
+        "min": 596.09375,
+        "max": 662.296875,
+        "mean": 620.5572916666666
+      },
+      "ru_maxrss_mb": {
+        "median": 603.28125,
+        "min": 596.09375,
+        "max": 662.296875,
+        "mean": 620.5572916666666
+      },
+      "rss_pre_jvm_mb": {
+        "median": 216.5,
+        "min": 215.828125,
+        "max": 217.203125,
+        "mean": 216.51041666666666
+      },
+      "rss_post_jvm_mb": {
+        "median": 541.390625,
+        "min": 533.78125,
+        "max": 550.34375,
+        "mean": 541.8385416666666
+      },
+      "rss_jvm_init_delta_mb": {
+        "median": 324.1875,
+        "min": 317.28125,
+        "max": 334.515625,
+        "mean": 325.328125
+      },
+      "rss_learner_run_delta_mb": {
+        "median": 62.3125,
+        "min": 61.890625,
+        "max": 111.953125,
+        "mean": 78.71875
+      },
+      "python_tracemalloc_peak_mb": {
+        "median": 115.63438034057617,
+        "min": 115.62924003601074,
+        "max": 115.63496398925781,
+        "mean": 115.63286145528157
+      },
+      "jvm_heap_peak_mb": {
+        "median": 78.93206787109375,
+        "min": 74.96969604492188,
+        "max": 102.97341918945312,
+        "mean": 85.62506103515625
+      },
+      "jvm_heap_post_used_mb": {
+        "median": 34.973419189453125,
+        "min": 34.88496398925781,
+        "max": 58.93206787109375,
+        "mean": 42.9301503499349
+      },
+      "jvm_heap_post_committed_mb": {
+        "median": 80.0,
+        "min": 80.0,
+        "max": 96.0,
+        "mean": 85.33333333333333
+      },
+      "jvm_nonheap_peak_mb": {
+        "median": 14.380165100097656,
+        "min": 14.293502807617188,
+        "max": 14.644660949707031,
+        "mean": 14.439442952473959
+      },
+      "jvm_nonheap_post_used_mb": {
+        "median": 14.295082092285156,
+        "min": 14.205978393554688,
+        "max": 14.557868957519531,
+        "mean": 14.352976481119791
+      },
+      "elapsed_time_sec": {
+        "median": 1.7522595409973292,
+        "min": 1.637021166003251,
+        "max": 1.833112666994566,
+        "mean": 1.7407977913317154
+      },
+      "throughput_inst_sec": {
+        "median": 5681.236008185145,
+        "min": 5430.653652250121,
+        "max": 6081.167554054845,
+        "mean": 5731.019071496704
+      },
+      "latency_us": {
+        "median": 176.01803525839568,
+        "min": 164.44210607767462,
+        "max": 184.13989623250288,
+        "mean": 174.86667918952443
+      },
+      "cpu_total_sec": {
+        "median": 4.1521275200000005,
+        "min": 3.777333376,
+        "max": 4.161190207999999,
+        "mean": 4.030217034666666
+      },
+      "cpu_utilization_pct": {
+        "median": 230.74432111481315,
+        "min": 227.00133401087527,
+        "max": 236.95847691813648,
+        "mean": 231.5680440146083
+      }
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "repeats": 3,
+      "evaluated_instances": 9955,
+      "accuracy": 0.9952787543947765,
+      "macro_f1": 0.9952086691481417,
+      "abstention_count": 12,
+      "process_peak_rss_mb": {
+        "median": 609.0,
+        "min": 603.4375,
+        "max": 648.453125,
+        "mean": 620.296875
+      },
+      "ru_maxrss_mb": {
+        "median": 609.0,
+        "min": 603.4375,
+        "max": 648.453125,
+        "mean": 620.296875
+      },
+      "rss_pre_jvm_mb": {
+        "median": 216.046875,
+        "min": 215.953125,
+        "max": 216.375,
+        "mean": 216.125
+      },
+      "rss_post_jvm_mb": {
+        "median": 546.265625,
+        "min": 540.71875,
+        "max": 550.96875,
+        "mean": 545.984375
+      },
+      "rss_jvm_init_delta_mb": {
+        "median": 330.3125,
+        "min": 324.34375,
+        "max": 334.921875,
+        "mean": 329.859375
+      },
+      "rss_learner_run_delta_mb": {
+        "median": 62.734375,
+        "min": 62.71875,
+        "max": 97.484375,
+        "mean": 74.3125
+      },
+      "python_tracemalloc_peak_mb": {
+        "median": 115.63307285308838,
+        "min": 115.63161754608154,
+        "max": 115.63358974456787,
+        "mean": 115.6327600479126
+      },
+      "jvm_heap_peak_mb": {
+        "median": 78.47772216796875,
+        "min": 78.11307525634766,
+        "max": 106.1972885131836,
+        "mean": 87.59602864583333
+      },
+      "jvm_heap_post_used_mb": {
+        "median": 38.113075256347656,
+        "min": 34.008949279785156,
+        "max": 57.89331817626953,
+        "mean": 43.33844757080078
+      },
+      "jvm_heap_post_committed_mb": {
+        "median": 84.0,
+        "min": 80.0,
+        "max": 96.0,
+        "mean": 86.66666666666667
+      },
+      "jvm_nonheap_peak_mb": {
+        "median": 13.176460266113281,
+        "min": 13.167495727539062,
+        "max": 13.469703674316406,
+        "mean": 13.271219889322916
+      },
+      "jvm_nonheap_post_used_mb": {
+        "median": 12.946182250976562,
+        "min": 12.904121398925781,
+        "max": 13.385597229003906,
+        "mean": 13.078633626302084
+      },
+      "elapsed_time_sec": {
+        "median": 1.2300945829992997,
+        "min": 1.0614488330029417,
+        "max": 1.3794060420041205,
+        "mean": 1.223649819335454
+      },
+      "throughput_inst_sec": {
+        "median": 8092.873619300921,
+        "min": 7216.874289992607,
+        "max": 9378.69041867646,
+        "mean": 8229.479442656664
+      },
+      "latency_us": {
+        "median": 123.5655030637167,
+        "min": 106.62469442520761,
+        "max": 138.5641428432065,
+        "mean": 122.91811344404361
+      },
+      "cpu_total_sec": {
+        "median": 2.336368096000001,
+        "min": 2.110775519999999,
+        "max": 2.6176724480000004,
+        "mean": 2.3549386880000003
+      },
+      "cpu_utilization_pct": {
+        "median": 189.9340203826693,
+        "min": 189.76808628421108,
+        "max": 198.85796228428742,
+        "mean": 192.85335631705595
+      }
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "repeats": 3,
+      "evaluated_instances": 9955,
+      "accuracy": 0.9959819186338523,
+      "macro_f1": 0.9959227732710532,
+      "abstention_count": 12,
+      "process_peak_rss_mb": {
+        "median": 602.0625,
+        "min": 601.953125,
+        "max": 614.71875,
+        "mean": 606.2447916666666
+      },
+      "ru_maxrss_mb": {
+        "median": 602.0625,
+        "min": 601.953125,
+        "max": 614.71875,
+        "mean": 606.2447916666666
+      },
+      "rss_pre_jvm_mb": {
+        "median": 215.984375,
+        "min": 215.921875,
+        "max": 216.0,
+        "mean": 215.96875
+      },
+      "rss_post_jvm_mb": {
+        "median": 540.546875,
+        "min": 540.515625,
+        "max": 550.390625,
+        "mean": 543.8177083333334
+      },
+      "rss_jvm_init_delta_mb": {
+        "median": 324.59375,
+        "min": 324.546875,
+        "max": 334.40625,
+        "mean": 327.8489583333333
+      },
+      "rss_learner_run_delta_mb": {
+        "median": 61.515625,
+        "min": 61.4375,
+        "max": 64.328125,
+        "mean": 62.427083333333336
+      },
+      "python_tracemalloc_peak_mb": {
+        "median": 115.62989616394043,
+        "min": 115.62813377380371,
+        "max": 115.63156127929688,
+        "mean": 115.62986373901367
+      },
+      "jvm_heap_peak_mb": {
+        "median": 78.7977294921875,
+        "min": 78.65001678466797,
+        "max": 78.80577850341797,
+        "mean": 78.75117492675781
+      },
+      "jvm_heap_post_used_mb": {
+        "median": 38.80577850341797,
+        "min": 38.7977294921875,
+        "max": 42.65001678466797,
+        "mean": 40.08450826009115
+      },
+      "jvm_heap_post_committed_mb": {
+        "median": 80.0,
+        "min": 80.0,
+        "max": 96.0,
+        "mean": 85.33333333333333
+      },
+      "jvm_nonheap_peak_mb": {
+        "median": 13.495643615722656,
+        "min": 13.350738525390625,
+        "max": 13.628074645996094,
+        "mean": 13.491485595703125
+      },
+      "jvm_nonheap_post_used_mb": {
+        "median": 13.406898498535156,
+        "min": 13.277618408203125,
+        "max": 13.554954528808594,
+        "mean": 13.413157145182291
+      },
+      "elapsed_time_sec": {
+        "median": 1.4446903329953784,
+        "min": 1.3211894580017542,
+        "max": 1.6506272920014453,
+        "mean": 1.4721690276661927
+      },
+      "throughput_inst_sec": {
+        "median": 6890.750060851861,
+        "min": 6031.040470637804,
+        "max": 7534.876954783257,
+        "mean": 6818.889162090974
+      },
+      "latency_us": {
+        "median": 145.12208267155987,
+        "min": 132.71616855868953,
+        "max": 165.8088691111447,
+        "mean": 147.88237344713139
+      },
+      "cpu_total_sec": {
+        "median": 2.7508415040000003,
+        "min": 2.392818208000001,
+        "max": 2.7534644800000008,
+        "mean": 2.632374730666667
+      },
+      "cpu_utilization_pct": {
+        "median": 181.1109068050726,
+        "min": 166.65430877884646,
+        "max": 190.59201941851776,
+        "mean": 179.45241166747894
+      }
+    }
+  ],
+  "trials": [
+    {
+      "learner": "HoeffdingTree",
+      "repeat": 1,
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.47473631341034656,
+      "macro_f1": 0.32241292961637774,
+      "abstention_count": 5202,
+      "elapsed_time_sec": 0.4076294999977108,
+      "eval_plus_overhead_wall_sec": 0.422814333003771,
+      "throughput_inst_sec": 24421.686850573635,
+      "latency_us": 40.94721245582228,
+      "cpu_user_sec": 0.6648821759999999,
+      "cpu_sys_sec": 0.005832064000000026,
+      "cpu_total_sec": 0.6707142399999999,
+      "cpu_utilization_pct": 164.5401620843846,
+      "rss_pre_jvm_mb": 215.96875,
+      "rss_post_jvm_mb": 548.765625,
+      "rss_post_run_mb": 557.375,
+      "rss_sampled_peak_mb": 557.34375,
+      "ru_maxrss_mb": 565.015625,
+      "process_peak_rss_mb": 565.015625,
+      "rss_jvm_init_delta_mb": 332.796875,
+      "rss_learner_run_delta_mb": 16.25,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11427783966064,
+      "python_tracemalloc_peak_mb": 115.67291736602783,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 19.74585723876953,
+      "jvm_heap_post_run_used_mb": 24.972938537597656,
+      "jvm_heap_post_run_committed_mb": 56.0,
+      "jvm_heap_peak_pools_sum_mb": 40.972938537597656,
+      "jvm_nonheap_pre_run_used_mb": 9.191734313964844,
+      "jvm_nonheap_post_run_used_mb": 12.35235595703125,
+      "jvm_nonheap_post_run_committed_mb": 15.375,
+      "jvm_nonheap_peak_pools_sum_mb": 12.38653564453125,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "HoeffdingTree",
+      "repeat": 2,
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.47473631341034656,
+      "macro_f1": 0.32241292961637774,
+      "abstention_count": 5202,
+      "elapsed_time_sec": 0.47909208400233183,
+      "eval_plus_overhead_wall_sec": 0.4943660409990116,
+      "throughput_inst_sec": 20778.886423745516,
+      "latency_us": 48.125774384965524,
+      "cpu_user_sec": 0.8390051839999995,
+      "cpu_sys_sec": 0.007342544000000006,
+      "cpu_total_sec": 0.8463477279999995,
+      "cpu_utilization_pct": 176.65658779615322,
+      "rss_pre_jvm_mb": 215.84375,
+      "rss_post_jvm_mb": 540.3125,
+      "rss_post_run_mb": 549.5,
+      "rss_sampled_peak_mb": 549.484375,
+      "ru_maxrss_mb": 549.515625,
+      "process_peak_rss_mb": 549.515625,
+      "rss_jvm_init_delta_mb": 324.46875,
+      "rss_learner_run_delta_mb": 9.203125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.1141529083252,
+      "python_tracemalloc_peak_mb": 115.67174243927002,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.6680908203125,
+      "jvm_heap_post_run_used_mb": 20.645721435546875,
+      "jvm_heap_post_run_committed_mb": 40.0,
+      "jvm_heap_peak_pools_sum_mb": 28.895172119140625,
+      "jvm_nonheap_pre_run_used_mb": 9.232902526855469,
+      "jvm_nonheap_post_run_used_mb": 12.139823913574219,
+      "jvm_nonheap_post_run_committed_mb": 15.3125,
+      "jvm_nonheap_peak_pools_sum_mb": 12.355033874511719,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "HoeffdingTree",
+      "repeat": 3,
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.47473631341034656,
+      "macro_f1": 0.32241292961637774,
+      "abstention_count": 5202,
+      "elapsed_time_sec": 0.4103917079992243,
+      "eval_plus_overhead_wall_sec": 0.42553766700439155,
+      "throughput_inst_sec": 24257.312723333132,
+      "latency_us": 41.22468186832992,
+      "cpu_user_sec": 0.8061834240000003,
+      "cpu_sys_sec": 0.007909408000000007,
+      "cpu_total_sec": 0.8140928320000003,
+      "cpu_utilization_pct": 198.36970780158623,
+      "rss_pre_jvm_mb": 215.984375,
+      "rss_post_jvm_mb": 561.703125,
+      "rss_post_run_mb": 573.609375,
+      "rss_sampled_peak_mb": 573.625,
+      "ru_maxrss_mb": 573.65625,
+      "process_peak_rss_mb": 573.65625,
+      "rss_jvm_init_delta_mb": 345.71875,
+      "rss_learner_run_delta_mb": 11.953125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11445903778076,
+      "python_tracemalloc_peak_mb": 115.67395210266113,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.52342987060547,
+      "jvm_heap_post_run_used_mb": 28.750511169433594,
+      "jvm_heap_post_run_committed_mb": 56.0,
+      "jvm_heap_peak_pools_sum_mb": 40.750511169433594,
+      "jvm_nonheap_pre_run_used_mb": 9.176506042480469,
+      "jvm_nonheap_post_run_used_mb": 12.408027648925781,
+      "jvm_nonheap_post_run_committed_mb": 15.375,
+      "jvm_nonheap_peak_pools_sum_mb": 12.490547180175781,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "repeat": 1,
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9375188347564039,
+      "macro_f1": 0.9354240028927331,
+      "abstention_count": 1,
+      "elapsed_time_sec": 0.4995577499939827,
+      "eval_plus_overhead_wall_sec": 0.5166210419993149,
+      "throughput_inst_sec": 19927.62598542393,
+      "latency_us": 50.181592164136894,
+      "cpu_user_sec": 0.797298176,
+      "cpu_sys_sec": 0.007536127999999975,
+      "cpu_total_sec": 0.8048343039999999,
+      "cpu_utilization_pct": 161.10936203265675,
+      "rss_pre_jvm_mb": 215.875,
+      "rss_post_jvm_mb": 548.78125,
+      "rss_post_run_mb": 553.9375,
+      "rss_sampled_peak_mb": 553.921875,
+      "ru_maxrss_mb": 553.953125,
+      "process_peak_rss_mb": 553.953125,
+      "rss_jvm_init_delta_mb": 332.90625,
+      "rss_learner_run_delta_mb": 5.171875,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11521530151367,
+      "python_tracemalloc_peak_mb": 115.67363357543945,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.534011840820312,
+      "jvm_heap_post_run_used_mb": 24.63348388671875,
+      "jvm_heap_post_run_committed_mb": 40.0,
+      "jvm_heap_peak_pools_sum_mb": 28.764205932617188,
+      "jvm_nonheap_pre_run_used_mb": 9.165298461914062,
+      "jvm_nonheap_post_run_used_mb": 12.120468139648438,
+      "jvm_nonheap_post_run_committed_mb": 15.1875,
+      "jvm_nonheap_peak_pools_sum_mb": 12.243515014648438,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "repeat": 2,
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9375188347564039,
+      "macro_f1": 0.9354240028927331,
+      "abstention_count": 1,
+      "elapsed_time_sec": 0.4253335829998832,
+      "eval_plus_overhead_wall_sec": 0.4423392079988844,
+      "throughput_inst_sec": 23405.1586751915,
+      "latency_us": 42.725623606216296,
+      "cpu_user_sec": 0.7267502080000003,
+      "cpu_sys_sec": 0.006854751999999992,
+      "cpu_total_sec": 0.7336049600000003,
+      "cpu_utilization_pct": 172.47755392975913,
+      "rss_pre_jvm_mb": 215.65625,
+      "rss_post_jvm_mb": 554.625,
+      "rss_post_run_mb": 564.03125,
+      "rss_sampled_peak_mb": 564.0,
+      "ru_maxrss_mb": 564.046875,
+      "process_peak_rss_mb": 564.046875,
+      "rss_jvm_init_delta_mb": 338.96875,
+      "rss_learner_run_delta_mb": 9.421875,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11365795135498,
+      "python_tracemalloc_peak_mb": 115.6723804473877,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.52342987060547,
+      "jvm_heap_post_run_used_mb": 20.72614288330078,
+      "jvm_heap_post_run_committed_mb": 56.0,
+      "jvm_heap_peak_pools_sum_mb": 40.72614288330078,
+      "jvm_nonheap_pre_run_used_mb": 9.199493408203125,
+      "jvm_nonheap_post_run_used_mb": 12.247787475585938,
+      "jvm_nonheap_post_run_committed_mb": 15.1875,
+      "jvm_nonheap_peak_pools_sum_mb": 12.324813842773438,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "repeat": 3,
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9375188347564039,
+      "macro_f1": 0.9354240028927331,
+      "abstention_count": 1,
+      "elapsed_time_sec": 0.4952895829992485,
+      "eval_plus_overhead_wall_sec": 0.5119754580009612,
+      "throughput_inst_sec": 20099.35266499458,
+      "latency_us": 49.75284610740819,
+      "cpu_user_sec": 0.882198528,
+      "cpu_sys_sec": 0.007066112000000013,
+      "cpu_total_sec": 0.8892646399999999,
+      "cpu_utilization_pct": 179.54438585504212,
+      "rss_pre_jvm_mb": 215.6875,
+      "rss_post_jvm_mb": 540.421875,
+      "rss_post_run_mb": 550.5,
+      "rss_sampled_peak_mb": 550.515625,
+      "ru_maxrss_mb": 550.546875,
+      "process_peak_rss_mb": 550.546875,
+      "rss_jvm_init_delta_mb": 324.734375,
+      "rss_learner_run_delta_mb": 10.125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11412334442139,
+      "python_tracemalloc_peak_mb": 115.67220973968506,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.6680908203125,
+      "jvm_heap_post_run_used_mb": 20.6434326171875,
+      "jvm_heap_post_run_committed_mb": 40.0,
+      "jvm_heap_peak_pools_sum_mb": 28.8983154296875,
+      "jvm_nonheap_pre_run_used_mb": 9.22528076171875,
+      "jvm_nonheap_post_run_used_mb": 12.067855834960938,
+      "jvm_nonheap_post_run_committed_mb": 15.125,
+      "jvm_nonheap_peak_pools_sum_mb": 12.280014038085938,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_10_1core",
+      "repeat": 1,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 10,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960244107294431,
+      "abstention_count": 6,
+      "elapsed_time_sec": 1.1899966249984573,
+      "eval_plus_overhead_wall_sec": 1.2075704999951995,
+      "throughput_inst_sec": 8365.569944379386,
+      "latency_us": 119.53758161712278,
+      "cpu_user_sec": 2.3080683520000003,
+      "cpu_sys_sec": 0.030565759999999997,
+      "cpu_total_sec": 2.3386341120000003,
+      "cpu_utilization_pct": 196.52443232795153,
+      "rss_pre_jvm_mb": 215.96875,
+      "rss_post_jvm_mb": 480.359375,
+      "rss_post_run_mb": 544.359375,
+      "rss_sampled_peak_mb": 593.015625,
+      "ru_maxrss_mb": 594.578125,
+      "process_peak_rss_mb": 594.578125,
+      "rss_jvm_init_delta_mb": 264.390625,
+      "rss_learner_run_delta_mb": 114.21875,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11568546295166,
+      "python_tracemalloc_peak_mb": 115.63192558288574,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 27.23876190185547,
+      "jvm_heap_post_run_used_mb": 26.050819396972656,
+      "jvm_heap_post_run_committed_mb": 96.0,
+      "jvm_heap_peak_pools_sum_mb": 110.88922882080078,
+      "jvm_nonheap_pre_run_used_mb": 9.256019592285156,
+      "jvm_nonheap_post_run_used_mb": 13.680091857910156,
+      "jvm_nonheap_post_run_committed_mb": 16.0625,
+      "jvm_nonheap_peak_pools_sum_mb": 13.766883850097656,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_10_1core",
+      "repeat": 2,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 10,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960244107294431,
+      "abstention_count": 6,
+      "elapsed_time_sec": 1.386694875000103,
+      "eval_plus_overhead_wall_sec": 1.40448791700328,
+      "throughput_inst_sec": 7178.940500518733,
+      "latency_us": 139.29632094425946,
+      "cpu_user_sec": 2.4687615999999997,
+      "cpu_sys_sec": 0.033404512,
+      "cpu_total_sec": 2.502166112,
+      "cpu_utilization_pct": 180.44100090871208,
+      "rss_pre_jvm_mb": 215.984375,
+      "rss_post_jvm_mb": 541.0625,
+      "rss_post_run_mb": 578.53125,
+      "rss_sampled_peak_mb": 588.828125,
+      "ru_maxrss_mb": 596.90625,
+      "process_peak_rss_mb": 596.90625,
+      "rss_jvm_init_delta_mb": 325.078125,
+      "rss_learner_run_delta_mb": 55.84375,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11532497406006,
+      "python_tracemalloc_peak_mb": 115.6382703781128,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 19.80303192138672,
+      "jvm_heap_post_run_used_mb": 50.06383514404297,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 74.15876007080078,
+      "jvm_nonheap_pre_run_used_mb": 9.248130798339844,
+      "jvm_nonheap_post_run_used_mb": 13.742813110351562,
+      "jvm_nonheap_post_run_committed_mb": 16.0625,
+      "jvm_nonheap_peak_pools_sum_mb": 13.829605102539062,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_10_1core",
+      "repeat": 3,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 10,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960244107294431,
+      "abstention_count": 6,
+      "elapsed_time_sec": 1.3510279999973136,
+      "eval_plus_overhead_wall_sec": 1.368414082993695,
+      "throughput_inst_sec": 7368.463125871406,
+      "latency_us": 135.71351079832382,
+      "cpu_user_sec": 2.4527918079999997,
+      "cpu_sys_sec": 0.03373990399999999,
+      "cpu_total_sec": 2.4865317119999997,
+      "cpu_utilization_pct": 184.04738554677948,
+      "rss_pre_jvm_mb": 215.90625,
+      "rss_post_jvm_mb": 533.734375,
+      "rss_post_run_mb": 606.578125,
+      "rss_sampled_peak_mb": 609.671875,
+      "ru_maxrss_mb": 609.71875,
+      "process_peak_rss_mb": 609.71875,
+      "rss_jvm_init_delta_mb": 317.828125,
+      "rss_learner_run_delta_mb": 75.984375,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11467456817627,
+      "python_tracemalloc_peak_mb": 115.62877750396729,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.528099060058594,
+      "jvm_heap_post_run_used_mb": 58.02117156982422,
+      "jvm_heap_post_run_committed_mb": 96.0,
+      "jvm_heap_peak_pools_sum_mb": 90.455322265625,
+      "jvm_nonheap_pre_run_used_mb": 9.167709350585938,
+      "jvm_nonheap_post_run_used_mb": 13.416229248046875,
+      "jvm_nonheap_post_run_committed_mb": 15.8125,
+      "jvm_nonheap_peak_pools_sum_mb": 13.538543701171875,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "repeat": 1,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "elapsed_time_sec": 1.732865292004135,
+      "eval_plus_overhead_wall_sec": 1.7503402090005693,
+      "throughput_inst_sec": 5744.820469274103,
+      "latency_us": 174.06984349614615,
+      "cpu_user_sec": 3.1941795840000005,
+      "cpu_sys_sec": 0.047837920000000034,
+      "cpu_total_sec": 3.2420175040000005,
+      "cpu_utilization_pct": 187.08999014288437,
+      "rss_pre_jvm_mb": 215.9375,
+      "rss_post_jvm_mb": 541.609375,
+      "rss_post_run_mb": 602.1875,
+      "rss_sampled_peak_mb": 602.1875,
+      "ru_maxrss_mb": 602.21875,
+      "process_peak_rss_mb": 602.21875,
+      "rss_jvm_init_delta_mb": 325.671875,
+      "rss_learner_run_delta_mb": 60.609375,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11429595947266,
+      "python_tracemalloc_peak_mb": 115.63280487060547,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 19.80303192138672,
+      "jvm_heap_post_run_used_mb": 30.881202697753906,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 78.8812026977539,
+      "jvm_nonheap_pre_run_used_mb": 9.209648132324219,
+      "jvm_nonheap_post_run_used_mb": 13.736907958984375,
+      "jvm_nonheap_post_run_committed_mb": 15.9375,
+      "jvm_nonheap_peak_pools_sum_mb": 13.823699951171875,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "repeat": 2,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "elapsed_time_sec": 1.6699629170034314,
+      "eval_plus_overhead_wall_sec": 1.6875242919995799,
+      "throughput_inst_sec": 5961.210215292191,
+      "latency_us": 167.75117197422716,
+      "cpu_user_sec": 3.0802293759999992,
+      "cpu_sys_sec": 0.048112608,
+      "cpu_total_sec": 3.128341983999999,
+      "cpu_utilization_pct": 187.3300270411676,
+      "rss_pre_jvm_mb": 215.890625,
+      "rss_post_jvm_mb": 541.625,
+      "rss_post_run_mb": 600.78125,
+      "rss_sampled_peak_mb": 601.421875,
+      "ru_maxrss_mb": 601.4375,
+      "process_peak_rss_mb": 601.4375,
+      "rss_jvm_init_delta_mb": 325.734375,
+      "rss_learner_run_delta_mb": 59.8125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11593341827393,
+      "python_tracemalloc_peak_mb": 115.6309700012207,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.6680908203125,
+      "jvm_heap_post_run_used_mb": 58.71443176269531,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 78.71443176269531,
+      "jvm_nonheap_pre_run_used_mb": 9.213973999023438,
+      "jvm_nonheap_post_run_used_mb": 13.759254455566406,
+      "jvm_nonheap_post_run_committed_mb": 16.0,
+      "jvm_nonheap_peak_pools_sum_mb": 13.843116760253906,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "repeat": 3,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "elapsed_time_sec": 1.797524583998893,
+      "eval_plus_overhead_wall_sec": 1.8154357080056798,
+      "throughput_inst_sec": 5538.171821746907,
+      "latency_us": 180.5650009039571,
+      "cpu_user_sec": 3.1434588160000008,
+      "cpu_sys_sec": 0.05324905599999996,
+      "cpu_total_sec": 3.1967078720000006,
+      "cpu_utilization_pct": 177.83945212523275,
+      "rss_pre_jvm_mb": 216.125,
+      "rss_post_jvm_mb": 541.234375,
+      "rss_post_run_mb": 602.15625,
+      "rss_sampled_peak_mb": 602.171875,
+      "ru_maxrss_mb": 602.1875,
+      "process_peak_rss_mb": 602.1875,
+      "rss_jvm_init_delta_mb": 325.109375,
+      "rss_learner_run_delta_mb": 60.953125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11572742462158,
+      "python_tracemalloc_peak_mb": 115.63400363922119,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.52910614013672,
+      "jvm_heap_post_run_used_mb": 62.70325469970703,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 78.70325469970703,
+      "jvm_nonheap_pre_run_used_mb": 9.16241455078125,
+      "jvm_nonheap_post_run_used_mb": 13.856430053710938,
+      "jvm_nonheap_post_run_committed_mb": 16.0,
+      "jvm_nonheap_peak_pools_sum_mb": 13.942611694335938,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "repeat": 1,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "elapsed_time_sec": 1.833112666994566,
+      "eval_plus_overhead_wall_sec": 1.8510058340034448,
+      "throughput_inst_sec": 5430.653652250121,
+      "latency_us": 184.13989623250288,
+      "cpu_user_sec": 3.885920767999999,
+      "cpu_sys_sec": 0.27526944,
+      "cpu_total_sec": 4.161190207999999,
+      "cpu_utilization_pct": 227.00133401087527,
+      "rss_pre_jvm_mb": 216.5,
+      "rss_post_jvm_mb": 533.78125,
+      "rss_post_run_mb": 593.0625,
+      "rss_sampled_peak_mb": 596.09375,
+      "ru_maxrss_mb": 596.09375,
+      "process_peak_rss_mb": 596.09375,
+      "rss_jvm_init_delta_mb": 317.28125,
+      "rss_learner_run_delta_mb": 62.3125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11420917510986,
+      "python_tracemalloc_peak_mb": 115.63438034057617,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.53448486328125,
+      "jvm_heap_post_run_used_mb": 34.88496398925781,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 74.96969604492188,
+      "jvm_nonheap_pre_run_used_mb": 9.150947570800781,
+      "jvm_nonheap_post_run_used_mb": 14.205978393554688,
+      "jvm_nonheap_post_run_committed_mb": 16.375,
+      "jvm_nonheap_peak_pools_sum_mb": 14.293502807617188,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "repeat": 2,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "elapsed_time_sec": 1.7522595409973292,
+      "eval_plus_overhead_wall_sec": 1.7702423750015441,
+      "throughput_inst_sec": 5681.236008185145,
+      "latency_us": 176.01803525839568,
+      "cpu_user_sec": 3.8658672640000002,
+      "cpu_sys_sec": 0.286260256,
+      "cpu_total_sec": 4.1521275200000005,
+      "cpu_utilization_pct": 236.95847691813648,
+      "rss_pre_jvm_mb": 217.203125,
+      "rss_post_jvm_mb": 541.390625,
+      "rss_post_run_mb": 601.359375,
+      "rss_sampled_peak_mb": 603.25,
+      "ru_maxrss_mb": 603.28125,
+      "process_peak_rss_mb": 603.28125,
+      "rss_jvm_init_delta_mb": 324.1875,
+      "rss_learner_run_delta_mb": 61.890625,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11579132080078,
+      "python_tracemalloc_peak_mb": 115.62924003601074,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.52851104736328,
+      "jvm_heap_post_run_used_mb": 58.93206787109375,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 78.93206787109375,
+      "jvm_nonheap_pre_run_used_mb": 9.184852600097656,
+      "jvm_nonheap_post_run_used_mb": 14.295082092285156,
+      "jvm_nonheap_post_run_committed_mb": 16.375,
+      "jvm_nonheap_peak_pools_sum_mb": 14.380165100097656,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "repeat": 3,
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.996082370668006,
+      "macro_f1": 0.9960240185756148,
+      "abstention_count": 9,
+      "elapsed_time_sec": 1.637021166003251,
+      "eval_plus_overhead_wall_sec": 1.654059041000437,
+      "throughput_inst_sec": 6081.167554054845,
+      "latency_us": 164.44210607767462,
+      "cpu_user_sec": 3.4981990400000003,
+      "cpu_sys_sec": 0.279134336,
+      "cpu_total_sec": 3.777333376,
+      "cpu_utilization_pct": 230.74432111481315,
+      "rss_pre_jvm_mb": 215.828125,
+      "rss_post_jvm_mb": 550.34375,
+      "rss_post_run_mb": 616.171875,
+      "rss_sampled_peak_mb": 661.96875,
+      "ru_maxrss_mb": 662.296875,
+      "process_peak_rss_mb": 662.296875,
+      "rss_jvm_init_delta_mb": 334.515625,
+      "rss_learner_run_delta_mb": 111.953125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11572647094727,
+      "python_tracemalloc_peak_mb": 115.63496398925781,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.528610229492188,
+      "jvm_heap_post_run_used_mb": 34.973419189453125,
+      "jvm_heap_post_run_committed_mb": 96.0,
+      "jvm_heap_peak_pools_sum_mb": 102.97341918945312,
+      "jvm_nonheap_pre_run_used_mb": 9.229316711425781,
+      "jvm_nonheap_post_run_used_mb": 14.557868957519531,
+      "jvm_nonheap_post_run_committed_mb": 16.625,
+      "jvm_nonheap_peak_pools_sum_mb": 14.644660949707031,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "repeat": 1,
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9952787543947765,
+      "macro_f1": 0.9952086691481417,
+      "abstention_count": 12,
+      "elapsed_time_sec": 1.2300945829992997,
+      "eval_plus_overhead_wall_sec": 1.2475766659990768,
+      "throughput_inst_sec": 8092.873619300921,
+      "latency_us": 123.5655030637167,
+      "cpu_user_sec": 2.302972928000001,
+      "cpu_sys_sec": 0.03339516800000003,
+      "cpu_total_sec": 2.336368096000001,
+      "cpu_utilization_pct": 189.9340203826693,
+      "rss_pre_jvm_mb": 215.953125,
+      "rss_post_jvm_mb": 546.265625,
+      "rss_post_run_mb": 608.953125,
+      "rss_sampled_peak_mb": 608.953125,
+      "ru_maxrss_mb": 609.0,
+      "process_peak_rss_mb": 609.0,
+      "rss_jvm_init_delta_mb": 330.3125,
+      "rss_learner_run_delta_mb": 62.734375,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11452960968018,
+      "python_tracemalloc_peak_mb": 115.63161754608154,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 19.893836975097656,
+      "jvm_heap_post_run_used_mb": 38.113075256347656,
+      "jvm_heap_post_run_committed_mb": 84.0,
+      "jvm_heap_peak_pools_sum_mb": 78.11307525634766,
+      "jvm_nonheap_pre_run_used_mb": 9.213546752929688,
+      "jvm_nonheap_post_run_used_mb": 12.946182250976562,
+      "jvm_nonheap_post_run_committed_mb": 15.4375,
+      "jvm_nonheap_peak_pools_sum_mb": 13.167495727539062,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "repeat": 2,
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9952787543947765,
+      "macro_f1": 0.9952086691481417,
+      "abstention_count": 12,
+      "elapsed_time_sec": 1.0614488330029417,
+      "eval_plus_overhead_wall_sec": 1.0789260829988052,
+      "throughput_inst_sec": 9378.69041867646,
+      "latency_us": 106.62469442520761,
+      "cpu_user_sec": 2.084517375999999,
+      "cpu_sys_sec": 0.026258143999999983,
+      "cpu_total_sec": 2.110775519999999,
+      "cpu_utilization_pct": 198.85796228428742,
+      "rss_pre_jvm_mb": 216.046875,
+      "rss_post_jvm_mb": 550.96875,
+      "rss_post_run_mb": 615.390625,
+      "rss_sampled_peak_mb": 648.453125,
+      "ru_maxrss_mb": 648.453125,
+      "process_peak_rss_mb": 648.453125,
+      "rss_jvm_init_delta_mb": 334.921875,
+      "rss_learner_run_delta_mb": 97.484375,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11440181732178,
+      "python_tracemalloc_peak_mb": 115.63358974456787,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.529205322265625,
+      "jvm_heap_post_run_used_mb": 57.89331817626953,
+      "jvm_heap_post_run_committed_mb": 96.0,
+      "jvm_heap_peak_pools_sum_mb": 106.1972885131836,
+      "jvm_nonheap_pre_run_used_mb": 9.307266235351562,
+      "jvm_nonheap_post_run_used_mb": 13.385597229003906,
+      "jvm_nonheap_post_run_committed_mb": 15.6875,
+      "jvm_nonheap_peak_pools_sum_mb": 13.469703674316406,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "repeat": 3,
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9952787543947765,
+      "macro_f1": 0.9952086691481417,
+      "abstention_count": 12,
+      "elapsed_time_sec": 1.3794060420041205,
+      "eval_plus_overhead_wall_sec": 1.3964901250001276,
+      "throughput_inst_sec": 7216.874289992607,
+      "latency_us": 138.5641428432065,
+      "cpu_user_sec": 2.5869516800000003,
+      "cpu_sys_sec": 0.03072076800000001,
+      "cpu_total_sec": 2.6176724480000004,
+      "cpu_utilization_pct": 189.76808628421108,
+      "rss_pre_jvm_mb": 216.375,
+      "rss_post_jvm_mb": 540.71875,
+      "rss_post_run_mb": 599.703125,
+      "rss_sampled_peak_mb": 603.421875,
+      "ru_maxrss_mb": 603.4375,
+      "process_peak_rss_mb": 603.4375,
+      "rss_jvm_init_delta_mb": 324.34375,
+      "rss_learner_run_delta_mb": 62.71875,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11440372467041,
+      "python_tracemalloc_peak_mb": 115.63307285308838,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.6680908203125,
+      "jvm_heap_post_run_used_mb": 34.008949279785156,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 78.47772216796875,
+      "jvm_nonheap_pre_run_used_mb": 9.226753234863281,
+      "jvm_nonheap_post_run_used_mb": 12.904121398925781,
+      "jvm_nonheap_post_run_committed_mb": 15.5,
+      "jvm_nonheap_peak_pools_sum_mb": 13.176460266113281,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "repeat": 1,
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9959819186338523,
+      "macro_f1": 0.9959227732710532,
+      "abstention_count": 12,
+      "elapsed_time_sec": 1.6506272920014453,
+      "eval_plus_overhead_wall_sec": 1.668266415996186,
+      "throughput_inst_sec": 6031.040470637804,
+      "latency_us": 165.8088691111447,
+      "cpu_user_sec": 2.7100467200000002,
+      "cpu_sys_sec": 0.04079478400000003,
+      "cpu_total_sec": 2.7508415040000003,
+      "cpu_utilization_pct": 166.65430877884646,
+      "rss_pre_jvm_mb": 215.921875,
+      "rss_post_jvm_mb": 540.515625,
+      "rss_post_run_mb": 601.90625,
+      "rss_sampled_peak_mb": 601.90625,
+      "ru_maxrss_mb": 601.953125,
+      "process_peak_rss_mb": 601.953125,
+      "rss_jvm_init_delta_mb": 324.59375,
+      "rss_learner_run_delta_mb": 61.4375,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11406707763672,
+      "python_tracemalloc_peak_mb": 115.63156127929688,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 19.80303192138672,
+      "jvm_heap_post_run_used_mb": 42.65001678466797,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 78.65001678466797,
+      "jvm_nonheap_pre_run_used_mb": 9.218643188476562,
+      "jvm_nonheap_post_run_used_mb": 13.406898498535156,
+      "jvm_nonheap_post_run_committed_mb": 15.75,
+      "jvm_nonheap_peak_pools_sum_mb": 13.495643615722656,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "repeat": 2,
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9959819186338523,
+      "macro_f1": 0.9959227732710532,
+      "abstention_count": 12,
+      "elapsed_time_sec": 1.4446903329953784,
+      "eval_plus_overhead_wall_sec": 1.4617845000029774,
+      "throughput_inst_sec": 6890.750060851861,
+      "latency_us": 145.12208267155987,
+      "cpu_user_sec": 2.7273994240000006,
+      "cpu_sys_sec": 0.02606505600000003,
+      "cpu_total_sec": 2.7534644800000008,
+      "cpu_utilization_pct": 190.59201941851776,
+      "rss_pre_jvm_mb": 216.0,
+      "rss_post_jvm_mb": 540.546875,
+      "rss_post_run_mb": 600.671875,
+      "rss_sampled_peak_mb": 602.046875,
+      "ru_maxrss_mb": 602.0625,
+      "process_peak_rss_mb": 602.0625,
+      "rss_jvm_init_delta_mb": 324.546875,
+      "rss_learner_run_delta_mb": 61.515625,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.11508274078369,
+      "python_tracemalloc_peak_mb": 115.62989616394043,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.6680908203125,
+      "jvm_heap_post_run_used_mb": 38.7977294921875,
+      "jvm_heap_post_run_committed_mb": 80.0,
+      "jvm_heap_peak_pools_sum_mb": 78.7977294921875,
+      "jvm_nonheap_pre_run_used_mb": 9.222633361816406,
+      "jvm_nonheap_post_run_used_mb": 13.277618408203125,
+      "jvm_nonheap_post_run_committed_mb": 15.5,
+      "jvm_nonheap_peak_pools_sum_mb": 13.350738525390625,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "repeat": 3,
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "evaluated_instances": 9955,
+      "accuracy": 0.9959819186338523,
+      "macro_f1": 0.9959227732710532,
+      "abstention_count": 12,
+      "elapsed_time_sec": 1.3211894580017542,
+      "eval_plus_overhead_wall_sec": 1.338249916996574,
+      "throughput_inst_sec": 7534.876954783257,
+      "latency_us": 132.71616855868953,
+      "cpu_user_sec": 2.367875584000001,
+      "cpu_sys_sec": 0.02494262399999997,
+      "cpu_total_sec": 2.392818208000001,
+      "cpu_utilization_pct": 181.1109068050726,
+      "rss_pre_jvm_mb": 215.984375,
+      "rss_post_jvm_mb": 550.390625,
+      "rss_post_run_mb": 614.703125,
+      "rss_sampled_peak_mb": 614.671875,
+      "ru_maxrss_mb": 614.71875,
+      "process_peak_rss_mb": 614.71875,
+      "rss_jvm_init_delta_mb": 334.40625,
+      "rss_learner_run_delta_mb": 64.328125,
+      "python_tracemalloc_pre_jvm_peak_mb": 97.1150426864624,
+      "python_tracemalloc_peak_mb": 115.62813377380371,
+      "jvm_heap_max_limit_mb": 8192.0,
+      "jvm_heap_pre_run_used_mb": 23.528610229492188,
+      "jvm_heap_post_run_used_mb": 38.80577850341797,
+      "jvm_heap_post_run_committed_mb": 96.0,
+      "jvm_heap_peak_pools_sum_mb": 78.80577850341797,
+      "jvm_nonheap_pre_run_used_mb": 9.299758911132812,
+      "jvm_nonheap_post_run_used_mb": 13.554954528808594,
+      "jvm_nonheap_post_run_committed_mb": 15.8125,
+      "jvm_nonheap_peak_pools_sum_mb": 13.628074645996094,
+      "jvm_meta": {
+        "java_version": "21.0.11",
+        "java_vm_name": "OpenJDK 64-Bit Server VM",
+        "java_vm_version": "21.0.11+10-LTS",
+        "available_processors_jvm": 8
+      },
+      "capymoa_version": "0.13.0"
+    }
+  ]
+}

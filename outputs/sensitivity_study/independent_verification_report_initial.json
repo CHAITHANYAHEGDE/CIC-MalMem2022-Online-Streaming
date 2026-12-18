@@ -1,0 +1,15 @@
+{
+  "verification_passed": true,
+  "summary_conditions_verified": 104,
+  "per_seed_runs_verified": 520,
+  "max_per_seed_metric_recomputation_err": 0.0,
+  "max_block_recall_recomputation_err": 0.0,
+  "max_summary_aggregation_err": 0.0,
+  "max_phase2b_baseline_raw_err": 0.0,
+  "phase2b_baseline_exact_cm_match_20_of_20": true,
+  "protected_artifacts_unchanged": true,
+  "csv_row_counts": {
+    "summary_csv": 104,
+    "blocks_csv": 416
+  }
+}

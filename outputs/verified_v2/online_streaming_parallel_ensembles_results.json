@@ -1,0 +1,242 @@
+{
+  "LeveragingBagging": {
+    "evaluated_instances": 9955,
+    "predicted_instances": 9943,
+    "coverage": 0.9987945755901557,
+    "abstention_count": 12,
+    "abstention_rate": 0.0012054244098442994,
+    "abstentions_by_true_class": {
+      "benign": 4,
+      "malware": 8
+    },
+    "abstention_policy": "incorrect",
+    "evaluation_convention": "Forced-decision evaluation with abstentions (None) counted as incorrect: fp_fd = fp_raw + abst_benign and fn_fd = fn_raw + abst_malware. Raw None predictions are retained unmodified; the 6-cell raw 2x3 outcome matrix, prediction coverage, abstention rate, and covered-only metrics (non-abstaining instances only) are reported separately without fabricating synthetic model predictions.",
+    "actual_malware_count": 5570,
+    "actual_benign_count": 4385,
+    "correct_predictions": 9915,
+    "forced_decision_accuracy": 0.9959819186338523,
+    "accuracy": 0.9959819186338523,
+    "precision": 0.9951647564469914,
+    "recall": 0.9976660682226212,
+    "f1": 0.9964138425676886,
+    "malware_precision": 0.9951647564469914,
+    "malware_recall": 0.9976660682226212,
+    "malware_f1": 0.9964138425676886,
+    "benign_precision": 0.9970258522077328,
+    "benign_recall": 0.9938426453819841,
+    "benign_f1": 0.9954317039744176,
+    "macro_precision": 0.9960953043273622,
+    "macro_recall": 0.9957543568023026,
+    "macro_f1": 0.9959227732710532,
+    "confusion_matrix": {
+      "tn": 4358,
+      "fp": 27,
+      "fn": 13,
+      "tp": 5557
+    },
+    "confusion_matrix_2x2": [
+      [
+        4358,
+        27
+      ],
+      [
+        13,
+        5557
+      ]
+    ],
+    "raw_outcome_matrix_2x3": {
+      "benign": {
+        "pred_benign": 4358,
+        "pred_malware": 23,
+        "abstained": 4
+      },
+      "malware": {
+        "pred_benign": 5,
+        "pred_malware": 5557,
+        "abstained": 8
+      }
+    },
+    "covered_only_metrics": {
+      "correct_predictions": 9915,
+      "accuracy": 0.997183948506487,
+      "malware_precision": 0.9958781362007169,
+      "malware_recall": 0.9991010427903632,
+      "malware_f1": 0.9974869861784239,
+      "benign_precision": 0.9988539995415998,
+      "benign_recall": 0.9947500570645971,
+      "benign_f1": 0.9967978042086001,
+      "macro_precision": 0.9973660678711583,
+      "macro_recall": 0.9969255499274801,
+      "macro_f1": 0.997142395193512,
+      "confusion_matrix": {
+        "tn": 4358,
+        "fp": 23,
+        "fn": 5,
+        "tp": 5557
+      },
+      "confusion_matrix_2x2": [
+        [
+          4358,
+          23
+        ],
+        [
+          5,
+          5557
+        ]
+      ],
+      "covered_instances": 9943
+    },
+    "windowed_accuracies": [
+      0.979,
+      0.995,
+      0.998,
+      0.998,
+      0.997,
+      0.998,
+      0.999,
+      0.998,
+      0.999,
+      0.9989528795811519
+    ],
+    "elapsed_time": 0.7615107909987273,
+    "throughput_instances_per_sec": 13072.697219357771,
+    "latency_us_per_instance": 76.49530798580888,
+    "timing_boundary": "Per-stream wall-clock (perf_counter): next_instance + predict + evaluate + window_track + train; excludes stream loading, learner init, and file I/O.",
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "learner_name": "LeveragingBagging",
+    "configuration": {
+      "classifier": "LeveragingBagging",
+      "ensemble_size": 15,
+      "number_of_jobs": 1,
+      "random_seed": 42
+    },
+    "stream_metadata": {
+      "stream_size": 9955,
+      "feature_count": 29,
+      "window_size": 1000,
+      "stream_seed": 42,
+      "stream_order": "fixed_randomized_test_indices"
+    }
+  },
+  "AdaptiveRandomForest (4-core)": {
+    "evaluated_instances": 9955,
+    "predicted_instances": 9946,
+    "coverage": 0.9990959316926168,
+    "abstention_count": 9,
+    "abstention_rate": 0.0009040683073832245,
+    "abstentions_by_true_class": {
+      "benign": 5,
+      "malware": 4
+    },
+    "abstention_policy": "incorrect",
+    "evaluation_convention": "Forced-decision evaluation with abstentions (None) counted as incorrect: fp_fd = fp_raw + abst_benign and fn_fd = fn_raw + abst_malware. Raw None predictions are retained unmodified; the 6-cell raw 2x3 outcome matrix, prediction coverage, abstention rate, and covered-only metrics (non-abstaining instances only) are reported separately without fabricating synthetic model predictions.",
+    "actual_malware_count": 5570,
+    "actual_benign_count": 4385,
+    "correct_predictions": 9916,
+    "forced_decision_accuracy": 0.996082370668006,
+    "accuracy": 0.996082370668006,
+    "precision": 0.9946342335896977,
+    "recall": 0.9983842010771993,
+    "f1": 0.99650568945435,
+    "malware_precision": 0.9946342335896977,
+    "malware_recall": 0.9983842010771993,
+    "malware_f1": 0.99650568945435,
+    "benign_precision": 0.9979376718606783,
+    "benign_recall": 0.9931584948688712,
+    "benign_f1": 0.9955423476968798,
+    "macro_precision": 0.9962859527251879,
+    "macro_recall": 0.9957713479730352,
+    "macro_f1": 0.9960240185756148,
+    "confusion_matrix": {
+      "tn": 4355,
+      "fp": 30,
+      "fn": 9,
+      "tp": 5561
+    },
+    "confusion_matrix_2x2": [
+      [
+        4355,
+        30
+      ],
+      [
+        9,
+        5561
+      ]
+    ],
+    "raw_outcome_matrix_2x3": {
+      "benign": {
+        "pred_benign": 4355,
+        "pred_malware": 25,
+        "abstained": 5
+      },
+      "malware": {
+        "pred_benign": 5,
+        "pred_malware": 5561,
+        "abstained": 4
+      }
+    },
+    "covered_only_metrics": {
+      "correct_predictions": 9916,
+      "accuracy": 0.9969837120450432,
+      "malware_precision": 0.9955245255997136,
+      "malware_recall": 0.9991016888250089,
+      "malware_f1": 0.9973098995695839,
+      "benign_precision": 0.9988532110091743,
+      "benign_recall": 0.9942922374429224,
+      "benign_f1": 0.9965675057208239,
+      "macro_precision": 0.997188868304444,
+      "macro_recall": 0.9966969631339657,
+      "macro_f1": 0.9969387026452039,
+      "confusion_matrix": {
+        "tn": 4355,
+        "fp": 25,
+        "fn": 5,
+        "tp": 5561
+      },
+      "confusion_matrix_2x2": [
+        [
+          4355,
+          25
+        ],
+        [
+          5,
+          5561
+        ]
+      ],
+      "covered_instances": 9946
+    },
+    "windowed_accuracies": [
+      0.984,
+      0.99,
+      0.995,
+      0.999,
+      0.997,
+      0.997,
+      0.999,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "elapsed_time": 0.952214750002895,
+    "throughput_instances_per_sec": 10454.574453892605,
+    "latency_us_per_instance": 95.65190858893973,
+    "timing_boundary": "Per-stream wall-clock (perf_counter): next_instance + predict + evaluate + window_track + train; excludes stream loading, learner init, and file I/O.",
+    "prediction_count": 9955,
+    "ground_truth_count": 9955,
+    "learner_name": "AdaptiveRandomForest (4-core)",
+    "configuration": {
+      "classifier": "AdaptiveRandomForestClassifier",
+      "ensemble_size": 15,
+      "number_of_jobs": 4,
+      "random_seed": 42
+    },
+    "stream_metadata": {
+      "stream_size": 9955,
+      "feature_count": 29,
+      "window_size": 1000,
+      "stream_seed": 42,
+      "stream_order": "fixed_randomized_test_indices"
+    }
+  }
+}
