@@ -93,3 +93,9 @@ Per `CIC_MalMem_Complete_Research_Roadmap.pdf` (`§4 Equal 50–50 Work Allocati
 - **New Closure Reports Added:** [Literature_Verification_Closure_Report.md](Literature_Verification_Closure_Report.md), [Feature_Selection_Provenance_and_Reproducibility_Audit.md](Feature_Selection_Provenance_and_Reproducibility_Audit.md), [Chaithanya_Shivani_Cross_Review_Closure.md](Chaithanya_Shivani_Cross_Review_Closure.md), [Legacy_Experiment_Disposition_Register.md](Legacy_Experiment_Disposition_Register.md), [Computational_Resource_and_Memory_Profiling_Report.md](Computational_Resource_and_Memory_Profiling_Report.md), [Chaithanya_Individual_Work_Closure_Report.md](Chaithanya_Individual_Work_Closure_Report.md).
 - **New Script & Profiling Outputs:** [profile_computational_resources.py](../diagnostics/profile_computational_resources.py), [resource_profiling_summary.csv](../outputs/resource_profiling/resource_profiling_summary.csv), [resource_profiling_results.json](../outputs/resource_profiling/resource_profiling_results.json).
 - **Verification Gate:** `18/18` `pytest` pass (`15.12 s`); CSV-vs-JSON profiling parity `PASS` (`0` NaN/Inf); protected SHA-256 artifacts untouched; **`PHASE 3 = NO-GO / EXECUTION LOCKED — AWAITING SUPERVISOR APPROVAL ON D1–D6`**.
+
+---
+
+## 9. Documentation & Provenance Reconciliation Addendum (2026-12-18)
+
+- Incorporated and independently verified Shivani’s historical `dae7a907f34fac422137298a6d997d76bd5b7103` (`outputs_metrics/` `99.36%` / `99.73%` coverage / `99.63%` covered-only / `0` ADWIN alerts without `delta`) reconciliation in [Repository_Provenance_and_Experiment_Recovery_Audit.md](Repository_Provenance_and_Experiment_Recovery_Audit.md) (`§6.1.1`) and [Legacy_Experiment_Disposition_Register.md](Legacy_Experiment_Disposition_Register.md) (`L12`), classifying it strictly as **documentation/provenance reconciliation (not new experimental completion)** and leaving the **`91.0%`** score and **Phase 3 lock** unchanged.

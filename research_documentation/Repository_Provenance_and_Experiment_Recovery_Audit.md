@@ -2,7 +2,8 @@
 
 **Repository:** `/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming`  
 **Referenced Baseline Commit:** `8a86578d8bc993d60cb1225834673912f73649c3` (`chore: finalize portability, documentation, and academic report`)  
-**Current Local Branch / HEAD:** `research-audit-fixes` @ `8a86578d8bc993d60cb1225834673912f73649c3`  
+**Initial Forensic Audit Snapshot:** `research-audit-fixes` @ `8a86578d8bc993d60cb1225834673912f73649c3`  
+**Branch HEAD at Historical Reconciliation (`§6.1.1`):** `research-audit-fixes` @ `331dcb6e507cce8b7115242a291a96be2fab50d4`  
 **Audit Date:** 2026-12-18  
 **Governance Constraints:** Read-only forensic audit. No Phase 3 execution, no frozen dataset modifications, no historical output overwrites, no `git add` / `git commit` / `git push`, and no history rewrites.
 
@@ -10,22 +11,29 @@
 
 ## Executive Summary
 
-Shivani’s cross-review finding is **confirmed and fully explained**: commit `8a86578d8bc993d60cb1225834673912f73649c3` on `origin/main` contains only the **14 original baseline files**. All subsequent Phase 1, Phase 2, Phase 2B, Stage 1B sensitivity, computational resource profiling, neural-network, PSO, `mintClock`/window sweep, unit test, and audit documentation files exist **locally on disk** in the `research-audit-fixes` working tree, but were **never committed or pushed to GitHub**.
+Shivani’s cross-review finding is **confirmed and fully explained**: commit `8a86578d8bc993d60cb1225834673912f73649c3` (parent of `research-audit-fixes`) contained only the **14 original baseline files**, while remote `origin/main` also holds `dae7a907f34fac422137298a6d997d76bd5b7103` (`outputs_metrics/` + `CIC_MalMem2022_Online_Streaming_Metrics.ipynb`; reconciled in `§6.1.1`). All subsequent Phase 1, Phase 2, Phase 2B, Stage 1B sensitivity, computational resource profiling, neural-network, PSO, `mintClock`/window sweep, unit test, and audit documentation files exist **locally on disk** in the `research-audit-fixes` working tree (with Tier 1–2 files committed through `331dcb6e507cce8b7115242a291a96be2fab50d4` on `research-audit-fixes`). Items 1–4 below preserve the **Initial Forensic Audit Snapshot (`8a86578`)** explicitly alongside the later committed branch state (**`331dcb6`**):
 
 Key audit conclusions:
-1. **Git State:** `main`, `research-audit-fixes`, and `origin/main` all point to `8a86578`. Local is **0 commits ahead and 0 commits behind `origin/main`**. All missing experiments reside in **4 modified tracked files** and **163 untracked files** (plus **26 git-ignored files**). There are 0 stashes, 0 tags, and 0 deleted scripts in Git history.
-2. **Recovery Status:** Every cited experiment directory (`outputs/verified_v2/`, `outputs/phase2b/`, `outputs/sensitivity_study/`, `outputs/resource_profiling/`, NN/PSO/Window/Clock scripts & outputs, and HT abstention diagnostics) was recovered locally, except **two genuinely unrecoverable source scripts**:
-   - The generating script for `outputs/online_streaming_nn_pso_corrected_{results.json,summary.csv}` (`OptimizedPyTorchNN_Corrected`).
-   - The upstream offline `55 -> 29` feature-selection and split-generation script (`CIC-MalMem-2022-FS-v1`, created on `/Users/shivanimr/...`; forensically reconstructed 29/29 from `train_indices (2).npy`, but direct source code is absent).
-   *(Also `outputs/nn_pso_experiment_plots/` is an empty `0 B` directory, and `Sir_CIC_Paper_Instructions_Full.pdf` is absent locally.)*
+1. **Git State (Initial Snapshot vs. Later Branch State):**
+   - *Initial Forensic Audit Snapshot (`8a86578d8bc993d60cb1225834673912f73649c3`):* At the time of initial recovery, `main`, `research-audit-fixes`, and local `origin/main` all pointed to `8a86578` (`0` commits ahead / `0` commits behind local `origin/main`), with all recovery work residing in **4 modified tracked files**, **163 untracked files**, and **26 git-ignored files** (`0` stashes, `0` tags, `0` deleted scripts).
+   - *Branch State at Historical Reconciliation (`331dcb6e507cce8b7115242a291a96be2fab50d4`):* `research-audit-fixes` subsequently advanced atop `8a86578` via **committed Tier 1–2** changes (`04c769b`, `747967f`, `331dcb6`: repaired core pipeline `metrics_utils.py`/`10_capymoa_streaming.py`/`run_experiments.py`, `tests/`, verified `diagnostics/` scripts, `outputs/verified_v2/`, `outputs/phase2b/`, `outputs/sensitivity_study/`, `outputs/resource_profiling/`, and canonical `.md` documentation). Remote `origin/main` also holds `dae7a907f34fac422137298a6d997d76bd5b7103` (`outputs_metrics/` + `CIC_MalMem2022_Online_Streaming_Metrics.ipynb`).
+2. **Recovery vs. Commit Disposition (Committed vs. Locally Recovered/Excluded-Untracked vs. Unrecoverable):**
+   - **Committed on `research-audit-fixes` (`04c769b..331dcb6`, Tier 1–2):** All verified primary pipeline scripts, unit tests, Phase 1/2/2B/Stage 1B/resource-profiling diagnostics and outputs, HT abstention diagnostics, and canonical Markdown reports.
+   - **Locally recovered on disk, excluded from manuscript scope, and intentionally left untracked (Tier 3 / local archive):** Standalone legacy NN, PyTorch NN, PSO, `mintClock`, and window-sweep runners (`run_nn_experiment.py`, `run_nn_pytorch_experiment.py`, `run_pso_optimization.py`, `run_adwin_clock_experiment.py`, `run_window_experiment.py`), their CSV/JSON outputs and plot directories (`outputs/online_streaming_nn*_`, `outputs/online_streaming_adwin_clock_*`, `outputs/online_streaming_window_*`, `outputs/*_plots/`), legacy `authoritative_*`/`final_results_table.*` summaries, and duplicate compiled PDF/ZIP bundles.
+   - **Genuinely unrecoverable source scripts/artifacts:**
+     - The generating script for `outputs/online_streaming_nn_pso_corrected_{results.json,summary.csv}` (`OptimizedPyTorchNN_Corrected`).
+     - The upstream offline `55 -> 29` feature-selection and split-generation script (`CIC-MalMem-2022-FS-v1`, created on `/Users/shivanimr/...`; forensically reconstructed 29/29 from `train_indices (2).npy`, but direct source code is absent).
+     *(Also `outputs/nn_pso_experiment_plots/` is an empty `0 B` directory, and `Sir_CIC_Paper_Instructions_Full.pdf` is absent locally.)*
 3. **Family-Overlap Discrepancy Resolved:** Direct recomputation on the frozen `cleaned_dataset.csv` and `*_indices (2).npy` (`39,312 / 8,795 / 9,955`) confirms **`family_overlap = {0, 0, 0}`** and **`exact_row_overlap = {0, 0, 0}`**, matching `split_audit (3).json` and `leakage_audit (2).json`. The conflicting report (`family_overlap: {0, 2, 2}`, `family_isolation_pass: false`) comes from an earlier Sep 6 18:57 draft (`/Users/chaithanyahegde/Downloads/leakage_audit.json`) that erroneously copied the `train_test: 2, validation_test: 2` 55-feature signature collision counts into `family_overlap` before being corrected at 20:20 (`leakage_audit (1).json`) and finalized at 22:07 (`leakage_audit (2).json`).
-4. **Git Safety Warning:** Two previously tracked historical outputs (`outputs/online_streaming_active_learning_results.json` and `outputs/online_streaming_replay_results.json`) were modified locally in the working tree prior to Phase 1/2 output guards and should **not** be committed over `8a86578`. No secrets, raw datasets (`.csv`), `.npy`, `.joblib`, or `.pkl` files reside inside the Git repository.
+4. **Git Safety Warning (Initial Snapshot Finding — Subsequently Restored):** At the `8a86578` snapshot, two previously tracked historical outputs (`outputs/online_streaming_active_learning_results.json` and `outputs/online_streaming_replay_results.json`) had been modified locally in the working tree prior to Phase 1/2 output guards; those accidental overwrites were restored before committing (`0` diff verified in `8a86578..331dcb6`). No secrets, raw datasets (`.csv`), `.npy`, `.joblib`, or `.pkl` files reside inside the Git repository.
 
 ---
 
-## 1. Git Status and Branch Information
+## 1. Git Status and Branch Information (Initial Forensic Audit Snapshot @ `8a86578`)
 
-All six requested inspection commands were run on `/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming`:
+*(Historical Evidence — Initial Forensic Audit Snapshot recorded on `research-audit-fixes` at `8a86578d8bc993d60cb1225834673912f73649c3`, prior to recovery commits `04c769b`, `747967f`, and `331dcb6e507cce8b7115242a291a96be2fab50d4`. Subsequent reconciliation at `331dcb6` is documented in `§6.1.1`.)*
+
+All six initial inspection commands were run on `/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming` at the `8a86578` snapshot:
 
 ### 1.1 `git status -sb`
 ```text
@@ -81,8 +89,8 @@ All six requested inspection commands were run on `/Users/chaithanyahegde/CIC-Ma
   main                 8a86578 [origin/main] chore: finalize portability, documentation, and academic report
 * research-audit-fixes 8a86578 chore: finalize portability, documentation, and academic report
 ```
-- `research-audit-fixes` has **no upstream tracking branch** configured.
-- `main` tracks `origin/main` at `8a86578` with **0 commits ahead / 0 commits behind**.
+- At the `8a86578` snapshot, `research-audit-fixes` had **no upstream tracking branch** configured (later pushed to `origin/research-audit-fixes` through `331dcb6e507cce8b7115242a291a96be2fab50d4`).
+- `main` tracked local `origin/main` at `8a86578` with **0 commits ahead / 0 commits behind** *(note: remote `origin/main` also received `dae7a907f34fac422137298a6d997d76bd5b7103`)*.
 
 ### 1.3 `git log --oneline --decorate -20`
 ```text
@@ -95,7 +103,7 @@ d435d71 Add full online streaming notebook with executed cells and correct resul
 d9d17f7 Add full online streaming notebook
 f74b6bf Initial online streaming pipeline
 ```
-Total commit count in repository history: **8 commits**.
+Total commit count in repository history at the `8a86578` snapshot: **8 commits** *(subsequently **11 commits** on `research-audit-fixes` through `331dcb6e507cce8b7115242a291a96be2fab50d4`)*.
 
 ### 1.4 `git remote -v`
 ```text
@@ -120,11 +128,13 @@ origin	https://github.com/CHAITHANYAHEGDE/CIC-MalMem2022-Online-Streaming.git (p
 - **`git branch -a`:** `main`, `* research-audit-fixes`, `remotes/origin/main`.
 - **`git reflog -n 20`:** Only `HEAD@{0}: checkout: moving from main to research-audit-fixes` above `8a86578`..`f74b6bf`.
 - **`.gitignore` (49 lines):** Ignores `__pycache__/`, `*.py[cod]`, `*.pyo`, `*.pyd`, `.Python`, `*.egg*`, `dist/`, `build/`, `.eggs/`, `.venv/`, `venv/`, `env/`, `.ipynb_checkpoints/`, `*.bak`, `*.bak2`, `hs_err_pid*.log`, `replay_pid*.log`, `run_notebook.py`, `scratch_*.py`, `.DS_Store`, `.AppleDouble`, `.LSOverride`, `.vscode/`, `.idea/`, `*.swp`, `*.swo`, `logs/`, `*.log`, `.env`.
-  - **Crucial observation:** None of `outputs/`, `diagnostics/`, `tests/`, `research_documentation/`, `metrics_utils.py`, or `run_*.py` are ignored by `.gitignore`; they simply have never been staged or committed.
+  - **Crucial observation (at `8a86578` snapshot):** None of `outputs/`, `diagnostics/`, `tests/`, `research_documentation/`, `metrics_utils.py`, or `run_*.py` were ignored by `.gitignore`; they had simply not yet been staged or committed at that snapshot (Tier 1–2 files were subsequently committed in `04c769b..331dcb6`, while Tier 3 legacy items and duplicate bundles remain uncommitted).
 
 ---
 
-## 2. Missing-File Inventory (Categories A–F)
+## 2. Missing-File Inventory (Categories A–F — Initial Snapshot @ `8a86578`)
+
+*(Initial Forensic Audit Snapshot at `8a86578d8bc993d60cb1225834673912f73649c3`, prior to `research-audit-fixes` recovery commits `04c769b`, `747967f`, and `331dcb6e507cce8b7115242a291a96be2fab50d4`, which subsequently moved Tier 1–2 items from Category B into Git history.)*
 
 Classification rubric:
 - **A.** Exists locally and is committed (at `8a86578`).
@@ -154,7 +164,7 @@ Classification rubric:
 | `research_documentation/` (54 files prior to this audit) | **B** | 23 MB | Markdown reports, PDFs, `Chaithanya_Submission_PDFs/`, `CIC_MALMEM_SUPERVISOR_MEETING/`, `Supervisor_Review_Package_7_PDFs.zip` (4.4 MB) |
 | `CIC_MalMem2022_Online_Streaming_Academic_Report_FINAL.pdf`, `CIC_MalMem2022_Online_Streaming_Final_PDF_Audit.pdf`, `a_clean_infographic_diagram_on_a_white_background.png` | **B** | 3 files (~1.25 MB) | Root-level compiled PDFs & infographic |
 | `CIC_MalMem2022_Online_Streaming_Full.ipynb.bak`, `.bak2`, `run_notebook.py`, 12 × `hs_err_pid*.log`, `__pycache__/`, `diagnostics/__pycache__/`, `tests/__pycache__/` | **C** | 26 ignored paths | Ignored by `.gitignore` |
-| *(Any other branch or stash)* | **D** | 0 files | `git stash list` empty; `main` and `research-audit-fixes` both at `8a86578` |
+| *(Any other branch or stash)* | **D** | 0 files | At `8a86578` snapshot: `git stash list` empty; local `main` and `research-audit-fixes` both at `8a86578` *(remote `origin/main` later added `dae7a90`)* |
 | `/Users/chaithanyahegde/Downloads/Final offline cicmalmem/` (16 files) | **E** | ~20 MB | Frozen dataset (`cleaned_dataset.csv`), splits (`*_indices (2).npy`), `feature_schema (1).json`, `preprocessor.joblib`, `split_audit (3).json`, `leakage_audit (2).json`, `dataset_info.json`, `final_model.joblib`, etc. |
 | `/Users/chaithanyahegde/Downloads/{split_audit*,leakage_audit*,*_indices*.npy,MalMem2022*.csv}` | **E** | Archive / drafts | Earlier draft split/leakage audits (`leakage_audit.json`, `split_audit.json`, `MalMem2022_split_audit_v1.json`, etc.) |
 | `/Users/chaithanyahegde/CIC-MalMem2022-Binary-Malware-Detection/` | **E** | Sibling repo | Separate earlier offline pipeline (80/20 `RobustScaler`, 14 features) |
@@ -167,9 +177,11 @@ Classification rubric:
 
 ---
 
-## 3. Local-versus-Remote Comparison
+## 3. Local-versus-Remote Comparison (Initial Snapshot @ `8a86578`)
 
-| Aspect | Remote `origin/main` (`8a86578`) | Local `research-audit-fixes` Working Tree |
+*(Initial Forensic Audit Snapshot comparing `origin/main` @ `8a86578` against the local `research-audit-fixes` working tree prior to recovery commits `04c769b..331dcb6`.)*
+
+| Aspect | Baseline Commit (`8a86578`) | Local `research-audit-fixes` Tree (at `8a86578` Snapshot) |
 |---|---|---|
 | **HEAD Commit** | `8a86578d8bc993d60cb1225834673912f73649c3` | `8a86578d8bc993d60cb1225834673912f73649c3` (0 ahead, 0 behind) |
 | **Tracked Files** | 14 files | 14 tracked files (**4 locally modified**, 0 staged) |
@@ -181,7 +193,7 @@ Classification rubric:
 | **Research Documentation (`research_documentation/`)** | Absent | 54 files (23 MB of `.md` audits, PDFs, and ZIP package) |
 | **Git-Ignored Local Artifacts** | Absent | 26 ignored files (`*.bak`, `hs_err_pid*.log`, `run_notebook.py`, `__pycache__/`) |
 
-**Root Cause:** All experimental, diagnostic, and documentation work performed after `8a86578` remained uncommitted in the local working tree after switching from `main` to `research-audit-fixes`.
+**Root Cause (at `8a86578` snapshot):** All experimental, diagnostic, and documentation work performed after `8a86578` had remained uncommitted in the local working tree after switching from `main` to `research-audit-fixes`. Tier 1–2 repaired pipeline, test, diagnostic, output, and canonical documentation files were subsequently committed on `research-audit-fixes` through `331dcb6e507cce8b7115242a291a96be2fab50d4`.
 
 ---
 
@@ -301,6 +313,63 @@ All numbers below are taken **directly from the primary output artifacts on disk
 - **Why Legacy Reports Conflicted:** Legacy scripts (`run_nn_*.py`, `run_window_experiment.py`, `run_adwin_clock_experiment.py`, and pre-fix `10_capymoa_streaming.py`) counted `None` wrong in `accuracy` (`47.47%` = `4,726 / 9,955`) while simultaneously either coercing `None -> 0` in `sklearn` binary metrics (`P = 0.9943`, `R = 0.8479`, **`F1 = 0.9153`**) or routing `None` to `else: fn += 1` (producing `TP + FN > 5,570` in `outputs/online_streaming_{replay,active_learning}_results.json`).
 - **Repaired Metrics (`metrics_utils.py`):** Under forced-decision (`abstentions -> incorrect`), `HT (NBA)` yields `accuracy = 0.474736`, `malware_f1 = 0.643680`, `benign_f1 = 0.001146`, **`macro_f1 = 0.322413`**, `CM = [[3, 4382], [847, 4723]]`, `coverage = 47.74%`. Switching to `HoeffdingTree(leaf_prediction="MajorityClass")` reduces abstentions to **`1`** (`coverage = 99.99%`), lifting forced accuracy to **`93.75%`** (`macro_f1 = 0.935424`, `CM = [[3770, 615], [7, 5563]]`).
 
+### 6.1.1 Historical 99.36% Result: Provenance and Reconciliation
+
+1. **Historical Commit and Exact File Paths:**
+   - Traced to GitHub remote `origin/main` commit `dae7a907f34fac422137298a6d997d76bd5b7103` (`"Add streaming evaluation metrics and plots"`, author `Shivani030625`, timestamp `2026-09-16T07:33:35Z`, parent `8a86578d8bc993d60cb1225834673912f73649c3`; inspected from GitHub remote because local `research-audit-fixes` branched from `8a86578` at `HEAD = 331dcb6e507cce8b7115242a291a96be2fab50d4`).
+   - Relevant committed files at `dae7a90`:
+     - `CIC_MalMem2022_Online_Streaming_Metrics.ipynb` (`560,572` bytes, `46` cells)
+     - `outputs_metrics/online_streaming_results.json` (`539,371` bytes)
+     - `outputs_metrics/online_streaming_drift_results.json` (`539,877` bytes)
+2. **Notebook Execution Environment (`CIC_MalMem2022_Online_Streaming_Metrics.ipynb`, Cell 4):**
+   - Executed under `Python 3.11.15`, `CapyMOA 0.13.0`, `NumPy 2.4.6`, `Pandas 2.3.3`, `Matplotlib 3.11.1`, `JAVA_HOME: /opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home`.
+3. **What the Notebook Demonstrates (`Cells 0, 6, 10, 12, 14–26, 28–40`):**
+   - Loads `cleaned_dataset.csv` (`58,062 × 58`), `feature_schema (1).json` (`29` unscaled features), and `9,955` rows (`5,570` Malware, `4,385` Benign) in stored `test_indices (2).npy` order via `OnlineStreamAdapter(feature_list=feature_list, preprocessor=None)` with no additional shuffle (`Cells 6, 9, 10`).
+   - Demonstrates `HoeffdingTree(schema=schema_capy)` in a **five-record example only** (`Cell 12`: `prediction -> ?`, `?`, `Malware`, `Malware`, `Malware`).
+   - Explicitly states (`Cell 0`): *"It does not re-run the full 9,955-instance experiments."* `Cells 14–26` read `outputs/` (`47.47%` baseline, `1` ADWIN drift), while `Cells 28–40` set `OUTPUT_DIR = "outputs_metrics"` to read pre-saved `outputs_metrics/*.json` files.
+4. **What the Notebook Does NOT Establish:**
+   - Does **not** establish the full-run random seed, leaf predictor, numeric observer, feature scaling, or exact full-run input order/generating script used to produce `outputs_metrics/online_streaming_results.json` or `outputs_metrics/online_streaming_drift_results.json`.
+5. **Independently Recomputed Raw `2 × 3` Confusion Matrix (`outputs_metrics/` `HoeffdingTree` arrays):**
+
+   | Actual Class | Predicted Benign (`0`) | Predicted Malware (`1`) | Abstained (`None`) | Row Total |
+   |---|---:|---:|---:|---:|
+   | **Benign (`0`)** | `4,344` | `30` | `11` | **`4,385`** |
+   | **Malware (`1`)** | `7` | `5,547` | `16` | **`5,570`** |
+
+6. **Independently Recomputed Accuracy, Coverage, and Covered-Only Accuracy:**
+   - `ground_truths` matches the frozen `test_indices (2).npy` label sequence identically (`N = 9,955`).
+   - Correct predictions = `4,344 + 5,547 = 9,891`; incorrect predictions = `30 + 7 = 37`; abstentions = `11 + 16 = 27`; covered predictions = `9,891 + 37 = 9,928`; total = `9,891 + 37 + 27 = 9,955`.
+   - **Forced accuracy:** `9,891 / 9,955 = 0.99357107` (**`99.36%`** rounded).
+   - **Coverage:** `9,928 / 9,955 = 0.99728780` (**`99.73%`** rounded).
+   - **Covered-only accuracy:** `9,891 / 9,928 = 0.99627317` (**`99.63%`** rounded).
+7. **Identical Baseline / ADWIN Prediction-Array Finding:**
+   - Element-by-element comparison establishes that both `ground_truths` (`9,955` items) and `predictions` (`9,955` items) in `outputs_metrics/online_streaming_results.json` and `outputs_metrics/online_streaming_drift_results.json` are `100%` identical (`y_true_baseline == y_true_drift` and `y_pred_baseline == y_pred_drift`).
+8. **Missing ADWIN `delta` and Configuration Metadata:**
+   - `outputs_metrics/online_streaming_drift_results.json` records `"warning_count": 0`, `"drift_count": 0`, `"warning_positions": []`, `"drift_positions": []`, and `"drift_configuration": {"detector_type": "ADWIN"}` — **without recording ADWIN `delta`** or the full-run seed, leaf predictor, numeric observer, or scaling metadata.
+9. **Comparison Against Canonical Phase 1/2 Configuration (Distinct Configurations Preserved):**
+
+   | Distinct Artifact / Configuration | Leaf Predictor / Numeric Observer | Forced Acc | Coverage (Abstentions) | ADWIN Metadata / Delta | Role in Study |
+   |---|---|---:|---:|---|---|
+   | **Canonical HT default** (`outputs/verified_v2/`) | `NaiveBayesAdaptive` / `GaussianNumericAttributeClassObserver` | **`47.47%`** | **`47.74%`** (`5,202`) | `1` alert @ `[127]` (`delta=0.002`, 0-based) | **Reproducible canonical default baseline** |
+   | **Canonical `HT_MajorityClass`** (`outputs/verified_v2/`) | `MajorityClass` / N/A | **`93.75%`** | **`99.99%`** (`1`) | `0` alerts (`delta=0.002`) | **Reproducible leaf-predictor control** |
+   | **Historical `dae7a90` HT baseline** (`outputs_metrics/`) | *Unresolved* | `99.36%` | `99.73%` (`27`) | N/A | **Archive / excluded from canonical comparisons** |
+   | **Historical `dae7a90` ADWIN metadata** (`outputs_metrics/`) | *Unresolved* (predictions identical to historical baseline) | `99.36%` | `99.73%` (`27`) | `0` alerts; **`delta` omitted** | **Recorded historical metadata; detector config incomplete** |
+   | **Phase 2B constructed-drift ADWIN** (`outputs/phase2b/`) | `HT_MajClass`, `ARF_15`, `OB_15`, `ARF_15_Replay` | *(RegimeShift A/B)* | *(Verified via `metrics_utils.py`)* | `0` on `RegimeShift_A`; `3` `[3039, 3071, 3103]` for `HT_MajClass` on `RegimeShift_B` (`delta=0.002`) | **Reproducible Phase 2B constructed-shift diagnostic** |
+
+   | Result | Classification |
+   |---|---|
+   | `47.47%` | Verified canonical default-configuration result |
+   | `99.36%` | Verified historical saved result; generating configuration unresolved |
+   | `99.63%` | Historical covered-only accuracy |
+   | Zero ADWIN alerts | Recorded historical metadata; detector configuration incomplete |
+
+10. **Final Scientific Interpretation & Manuscript-Safe Text:**
+    - The `99.36%` historical output is a genuine saved artifact whose arithmetic is internally consistent, not fabricated or arithmetically invalid, while its full-run generating configuration remains unresolved. Neither the algorithmic cause of the discrepancy nor any claim that the 5-record notebook demo generated the full-run JSONs is inferred.
+    - **“The discrepancy is explained at the artifact level but not at the algorithmic level.”**
+    - **Manuscript-Safe Formulation:**
+
+      > “A historical result committed in dae7a90 reports 99.36% forced accuracy and 99.73% coverage on the same 9,955-record test set. Independent recomputation of its saved predictions confirms 9,891 correct predictions and 27 abstentions. Its covered-only accuracy is 99.63%. However, the full-run generating script and configuration could not be established. The associated metrics notebook demonstrates a default Hoeffding Tree configuration on a five-record example but does not prove that this configuration generated the full-run outputs. Consequently, the historical result is retained as an unresolved-provenance artifact and excluded from canonical baseline comparisons. The documented Phase 1/2 configuration remains the source of the reported 47.47% accuracy and 47.74% coverage.”
+
 ### 6.2 Preliminary Uncertainty vs. Matched-Random Active Learning
 Two distinct AL runs exist in the repository and must not be conflated:
 1. **Phase 2 Legacy-Parameter Verified Baseline (`outputs/verified_v2/online_streaming_active_learning_results.json`, `run_experiments.py`):** `B = 2000, warmup = 100, thresh = 0.5, seed = 42` (`query_on_abstention` not disabled at `PrequentialActiveLearningEvaluator` level): `HT (NBA)` queried `1,400` times (`85.85%` acc, `0.8570` Macro-F1, `1,373` abstentions); `ARF-10` queried `108` (`99.03%` acc, `0.9901` Macro-F1); `OB-15` queried `119` (`98.98%` acc, `0.9896` Macro-F1); `HT_MajClass` queried `1,400` (`93.75%` acc, `0.9354` Macro-F1).
@@ -414,7 +483,9 @@ Direct Python verification on the frozen `39,312 / 8,795 / 9,955` indices confir
 
 ---
 
-## 10. Recommended Files to Commit and Push (Safety Audit & Approval Proposal)
+## 10. Recommended Files to Commit and Push (Historical Pre-Commit Proposal @ `8a86578`)
+
+*(Historical Pre-Commit Proposal recorded at the Initial Forensic Audit Snapshot `8a86578`. Subsequently, Tier 1–2 recovery commits `04c769b`, `747967f`, and `331dcb6` committed the repaired pipeline, tests, diagnostics, verified outputs, and canonical documentation onto `research-audit-fixes` and restored the two accidentally overwritten historical JSONs, while Tier 3 legacy items and duplicate bundles remain excluded/untracked.)*
 
 ### 10.1 Pre-Commit Safety & Hygiene Scan Results
 - **Secrets / Credentials:** `0` API keys, tokens, passwords, private keys, or `.env` files detected in tracked or untracked files.
@@ -423,12 +494,12 @@ Direct Python verification on the frozen `39,312 / 8,795 / 9,955` indices confir
   - `outputs/sensitivity_study/sensitivity_study_results.json` (`3.4 MB`) — **safe & required** for independent Stage 1B verification (`verify_sensitivity_outputs.py`).
   - `research_documentation/Supervisor_Review_Package_7_PDFs.zip` (`4.4 MB`) — **exclude** (redundant binary bundle).
   - Compiled PDFs (`1.3–2.0 MB` each + duplicate copies in `Chaithanya_Submission_PDFs/` and `CIC_MALMEM_SUPERVISOR_MEETING/`, ~`18 MB` total) — **exclude** duplicates and heavy generated PDFs from Git.
-- **Critical Historical Output Protection Alert:**
-  - `outputs/online_streaming_active_learning_results.json` and `outputs/online_streaming_replay_results.json` are currently modified (`M`) in the working tree relative to `8a86578` (overwritten locally before `resolve_output_dir` guards were added, injecting coerced P/R/F1 and dropping `replay_configuration`). **Do NOT commit those local overwrites.** With user approval, restore them from `8a86578` so historical baseline files remain preserved untouched while repaired outputs live in `outputs/verified_v2/`.
+- **Critical Historical Output Protection Alert (at `8a86578` snapshot):**
+  - `outputs/online_streaming_active_learning_results.json` and `outputs/online_streaming_replay_results.json` had been modified (`M`) in the working tree relative to `8a86578` (overwritten locally before `resolve_output_dir` guards were added, injecting coerced P/R/F1 and dropping `replay_configuration`). **Those local overwrites were excluded and subsequently restored (`0` diff in `8a86578..331dcb6`)** so historical baseline files remain preserved untouched while repaired outputs live in `outputs/verified_v2/`.
 
-### 10.2 Proposed Commit Tiers (Awaiting Explicit User Approval)
+### 10.2 Proposed Commit Tiers (Initial Snapshot Proposal)
 
-No Git commands mutating state have been run. Upon your approval, the following staged structure preserves `8a86578` cleanly on `research-audit-fixes` (no history rewrite, no force-push):
+At the `8a86578` snapshot, no Git commands mutating state had been run. The following staged structure preserved `8a86578` cleanly on `research-audit-fixes` (no history rewrite, no force-push):
 
 1. **Tier 1 — Core Repaired Pipeline, Tests, Diagnostics & Verified Outputs (RECOMMENDED MUST-COMMIT):**
    - `metrics_utils.py`, `10_capymoa_streaming.py`, `run_experiments.py`

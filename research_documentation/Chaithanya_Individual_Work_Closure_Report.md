@@ -126,3 +126,11 @@ Hardware/Software: `Apple M3` (`8` logical cores, `16.0 GiB` RAM), `macOS-26.6.2
 ## 11. Explicit Confirmation of Phase 3 Lock
 
 **CONFIRMED:** Zero Phase 3 scripts exist (`diagnostics/*phase3*`, `tests/*phase3*`, `outputs/phase3/` verified empty/absent), zero Phase 3 runs were executed, and [Phase_3_Experimental_Execution_Plan.md](Phase_3_Experimental_Execution_Plan.md) remains **`NO-GO / EXECUTION LOCKED — AWAITING SUPERVISOR APPROVAL`**.
+
+---
+
+## 12. Documentation & Provenance Reconciliation Addendum (2026-12-18)
+
+- Reconciled Shivani’s remote historical `outputs_metrics/` evidence (`origin/main@dae7a907f34fac422137298a6d997d76bd5b7103`) in [Repository_Provenance_and_Experiment_Recovery_Audit.md](Repository_Provenance_and_Experiment_Recovery_Audit.md) (`§6.1.1`) and [Legacy_Experiment_Disposition_Register.md](Legacy_Experiment_Disposition_Register.md) (`L12`), plus read-only verifier `diagnostics/verify_ht_historical_reconciliation.py`.
+- Confirmed `99.36%` (`9,891 / 9,955` forced), `99.73%` coverage (`27` abstentions), `99.63%` covered-only accuracy, `0` ADWIN alerts without recorded `delta`, and identical baseline/ADWIN prediction arrays, while retaining the canonical Phase 1/2 `HoeffdingTree` (`NaiveBayesAdaptive` + `GaussianNumericAttributeClassObserver`) baseline at **`47.47%` forced accuracy / `47.74%` coverage** (`5,202` abstentions).
+- **Progress Classification:** This update is strictly **documentation and provenance reconciliation (not new experimental completion)**. Chaithanya’s verified individual completion remains unchanged at **`91%`**, and Phase 3 remains **`NO-GO / EXECUTION LOCKED`**.
