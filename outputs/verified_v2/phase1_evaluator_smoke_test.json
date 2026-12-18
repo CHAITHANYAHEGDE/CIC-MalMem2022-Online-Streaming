@@ -1,0 +1,647 @@
+{
+  "description": "Phase 1 smoke test across all 4 repaired evaluators",
+  "max_instances": 500,
+  "results": {
+    "HoeffdingTree_Default": {
+      "baseline": {
+        "evaluated_instances": 500,
+        "correct_predictions": 19,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.038,
+        "precision": 0.08296943231441048,
+        "recall": 0.06551724137931035,
+        "f1": 0.07321772639691716,
+        "malware_precision": 0.08296943231441048,
+        "malware_recall": 0.06551724137931035,
+        "malware_f1": 0.07321772639691716,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.04148471615720524,
+        "macro_recall": 0.032758620689655175,
+        "macro_f1": 0.03660886319845858,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 271,
+          "tp": 19
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            271,
+            19
+          ]
+        ],
+        "abstention_count": 473,
+        "abstention_rate": 0.946,
+        "abstentions_by_true_class": {
+          "benign": 202,
+          "malware": 271
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.076,
+          0.0
+        ],
+        "elapsed_time": 0.00759779200234334,
+        "throughput_instances_per_sec": 65808.59279193061,
+        "latency_us_per_instance": 15.19558400468668,
+        "prediction_count": 500,
+        "ground_truth_count": 500
+      },
+      "replay": {
+        "evaluated_instances": 500,
+        "correct_predictions": 17,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.034,
+        "precision": 0.07488986784140969,
+        "recall": 0.05862068965517241,
+        "f1": 0.06576402321083172,
+        "malware_precision": 0.07488986784140969,
+        "malware_recall": 0.05862068965517241,
+        "malware_f1": 0.06576402321083172,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.037444933920704845,
+        "macro_recall": 0.029310344827586206,
+        "macro_f1": 0.03288201160541586,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 273,
+          "tp": 17
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            273,
+            17
+          ]
+        ],
+        "abstention_count": 476,
+        "abstention_rate": 0.952,
+        "abstentions_by_true_class": {
+          "benign": 203,
+          "malware": 273
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.068,
+          0.0
+        ],
+        "elapsed_time": 0.008147249998728512,
+        "throughput_instances_per_sec": 61370.40106514857,
+        "latency_us_per_instance": 16.294499997457024,
+        "prediction_count": 500,
+        "ground_truth_count": 500,
+        "replay_updates_performed": 50,
+        "replay_instances_trained": 250
+      },
+      "drift": {
+        "evaluated_instances": 500,
+        "correct_predictions": 19,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.038,
+        "precision": 0.08296943231441048,
+        "recall": 0.06551724137931035,
+        "f1": 0.07321772639691716,
+        "malware_precision": 0.08296943231441048,
+        "malware_recall": 0.06551724137931035,
+        "malware_f1": 0.07321772639691716,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.04148471615720524,
+        "macro_recall": 0.032758620689655175,
+        "macro_f1": 0.03660886319845858,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 271,
+          "tp": 19
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            271,
+            19
+          ]
+        ],
+        "abstention_count": 473,
+        "abstention_rate": 0.946,
+        "abstentions_by_true_class": {
+          "benign": 202,
+          "malware": 271
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.076,
+          0.0
+        ],
+        "elapsed_time": 0.008785707999777514,
+        "throughput_instances_per_sec": 56910.60982366609,
+        "latency_us_per_instance": 17.57141599955503,
+        "warning_count": 0,
+        "drift_count": 1,
+        "warning_positions": [],
+        "drift_positions": [
+          127
+        ]
+      },
+      "active_learning": {
+        "evaluated_instances": 500,
+        "correct_predictions": 19,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.038,
+        "precision": 0.08296943231441048,
+        "recall": 0.06551724137931035,
+        "f1": 0.07321772639691716,
+        "malware_precision": 0.08296943231441048,
+        "malware_recall": 0.06551724137931035,
+        "malware_f1": 0.07321772639691716,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.04148471615720524,
+        "macro_recall": 0.032758620689655175,
+        "macro_f1": 0.03660886319845858,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 271,
+          "tp": 19
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            271,
+            19
+          ]
+        ],
+        "abstention_count": 473,
+        "abstention_rate": 0.946,
+        "abstentions_by_true_class": {
+          "benign": 202,
+          "malware": 271
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.076,
+          0.0
+        ],
+        "elapsed_time": 0.00695849999829079,
+        "throughput_instances_per_sec": 71854.5663753416,
+        "latency_us_per_instance": 13.91699999658158,
+        "total_stream_instances": 500,
+        "queried_instances": 150,
+        "query_rate": 0.3,
+        "label_budget_used": 150,
+        "remaining_label_budget": 0
+      }
+    },
+    "HoeffdingTree_MajorityClass": {
+      "baseline": {
+        "evaluated_instances": 500,
+        "correct_predictions": 289,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.578,
+        "precision": 0.5791583166332666,
+        "recall": 0.996551724137931,
+        "f1": 0.7325728770595691,
+        "malware_precision": 0.5791583166332666,
+        "malware_recall": 0.996551724137931,
+        "malware_f1": 0.7325728770595691,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.2895791583166333,
+        "macro_recall": 0.4982758620689655,
+        "macro_f1": 0.36628643852978454,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 1,
+          "tp": 289
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            1,
+            289
+          ]
+        ],
+        "abstention_count": 1,
+        "abstention_rate": 0.002,
+        "abstentions_by_true_class": {
+          "benign": 0,
+          "malware": 1
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.592,
+          0.564
+        ],
+        "elapsed_time": 0.007330584001465468,
+        "throughput_instances_per_sec": 68207.38973866806,
+        "latency_us_per_instance": 14.661168002930935,
+        "prediction_count": 500,
+        "ground_truth_count": 500
+      },
+      "replay": {
+        "evaluated_instances": 500,
+        "correct_predictions": 289,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.578,
+        "precision": 0.5791583166332666,
+        "recall": 0.996551724137931,
+        "f1": 0.7325728770595691,
+        "malware_precision": 0.5791583166332666,
+        "malware_recall": 0.996551724137931,
+        "malware_f1": 0.7325728770595691,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.2895791583166333,
+        "macro_recall": 0.4982758620689655,
+        "macro_f1": 0.36628643852978454,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 1,
+          "tp": 289
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            1,
+            289
+          ]
+        ],
+        "abstention_count": 1,
+        "abstention_rate": 0.002,
+        "abstentions_by_true_class": {
+          "benign": 0,
+          "malware": 1
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.592,
+          0.564
+        ],
+        "elapsed_time": 0.008110291997581953,
+        "throughput_instances_per_sec": 61650.061446501895,
+        "latency_us_per_instance": 16.220583995163906,
+        "prediction_count": 500,
+        "ground_truth_count": 500,
+        "replay_updates_performed": 50,
+        "replay_instances_trained": 250
+      },
+      "drift": {
+        "evaluated_instances": 500,
+        "correct_predictions": 289,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.578,
+        "precision": 0.5791583166332666,
+        "recall": 0.996551724137931,
+        "f1": 0.7325728770595691,
+        "malware_precision": 0.5791583166332666,
+        "malware_recall": 0.996551724137931,
+        "malware_f1": 0.7325728770595691,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.2895791583166333,
+        "macro_recall": 0.4982758620689655,
+        "macro_f1": 0.36628643852978454,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 1,
+          "tp": 289
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            1,
+            289
+          ]
+        ],
+        "abstention_count": 1,
+        "abstention_rate": 0.002,
+        "abstentions_by_true_class": {
+          "benign": 0,
+          "malware": 1
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.592,
+          0.564
+        ],
+        "elapsed_time": 0.008537290999811376,
+        "throughput_instances_per_sec": 58566.58745860333,
+        "latency_us_per_instance": 17.07458199962275,
+        "warning_count": 0,
+        "drift_count": 0,
+        "warning_positions": [],
+        "drift_positions": []
+      },
+      "active_learning": {
+        "evaluated_instances": 500,
+        "correct_predictions": 289,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.578,
+        "precision": 0.5791583166332666,
+        "recall": 0.996551724137931,
+        "f1": 0.7325728770595691,
+        "malware_precision": 0.5791583166332666,
+        "malware_recall": 0.996551724137931,
+        "malware_f1": 0.7325728770595691,
+        "benign_precision": 0.0,
+        "benign_recall": 0.0,
+        "benign_f1": 0.0,
+        "macro_precision": 0.2895791583166333,
+        "macro_recall": 0.4982758620689655,
+        "macro_f1": 0.36628643852978454,
+        "confusion_matrix": {
+          "tn": 0,
+          "fp": 210,
+          "fn": 1,
+          "tp": 289
+        },
+        "confusion_matrix_2x2": [
+          [
+            0,
+            210
+          ],
+          [
+            1,
+            289
+          ]
+        ],
+        "abstention_count": 1,
+        "abstention_rate": 0.002,
+        "abstentions_by_true_class": {
+          "benign": 0,
+          "malware": 1
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.592,
+          0.564
+        ],
+        "elapsed_time": 0.007274999999935972,
+        "throughput_instances_per_sec": 68728.52233737466,
+        "latency_us_per_instance": 14.549999999871943,
+        "total_stream_instances": 500,
+        "queried_instances": 150,
+        "query_rate": 0.3,
+        "label_budget_used": 150,
+        "remaining_label_budget": 0
+      }
+    },
+    "AdaptiveRandomForest_10": {
+      "baseline": {
+        "evaluated_instances": 500,
+        "correct_predictions": 485,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.97,
+        "precision": 0.9629629629629629,
+        "recall": 0.9862068965517241,
+        "f1": 0.9744463373083475,
+        "malware_precision": 0.9629629629629629,
+        "malware_recall": 0.9862068965517241,
+        "malware_f1": 0.9744463373083475,
+        "benign_precision": 0.9802955665024631,
+        "benign_recall": 0.9476190476190476,
+        "benign_f1": 0.9636803874092009,
+        "macro_precision": 0.9716292647327129,
+        "macro_recall": 0.9669129720853858,
+        "macro_f1": 0.9690633623587742,
+        "confusion_matrix": {
+          "tn": 199,
+          "fp": 11,
+          "fn": 4,
+          "tp": 286
+        },
+        "confusion_matrix_2x2": [
+          [
+            199,
+            11
+          ],
+          [
+            4,
+            286
+          ]
+        ],
+        "abstention_count": 4,
+        "abstention_rate": 0.008,
+        "abstentions_by_true_class": {
+          "benign": 1,
+          "malware": 3
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.944,
+          0.996
+        ],
+        "elapsed_time": 0.07520875000045635,
+        "throughput_instances_per_sec": 6648.1626140172,
+        "latency_us_per_instance": 150.4175000009127,
+        "prediction_count": 500,
+        "ground_truth_count": 500
+      },
+      "replay": {
+        "evaluated_instances": 500,
+        "correct_predictions": 488,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.976,
+        "precision": 0.9695945945945946,
+        "recall": 0.9896551724137931,
+        "f1": 0.9795221843003413,
+        "malware_precision": 0.9695945945945946,
+        "malware_recall": 0.9896551724137931,
+        "malware_f1": 0.9795221843003413,
+        "benign_precision": 0.9852941176470589,
+        "benign_recall": 0.9571428571428572,
+        "benign_f1": 0.9710144927536232,
+        "macro_precision": 0.9774443561208268,
+        "macro_recall": 0.9733990147783251,
+        "macro_f1": 0.9752683385269822,
+        "confusion_matrix": {
+          "tn": 201,
+          "fp": 9,
+          "fn": 3,
+          "tp": 287
+        },
+        "confusion_matrix_2x2": [
+          [
+            201,
+            9
+          ],
+          [
+            3,
+            287
+          ]
+        ],
+        "abstention_count": 2,
+        "abstention_rate": 0.004,
+        "abstentions_by_true_class": {
+          "benign": 0,
+          "malware": 2
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.952,
+          1.0
+        ],
+        "elapsed_time": 0.08166970800084528,
+        "throughput_instances_per_sec": 6122.2209830213305,
+        "latency_us_per_instance": 163.33941600169055,
+        "prediction_count": 500,
+        "ground_truth_count": 500,
+        "replay_updates_performed": 50,
+        "replay_instances_trained": 250
+      },
+      "drift": {
+        "evaluated_instances": 500,
+        "correct_predictions": 485,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.97,
+        "precision": 0.9629629629629629,
+        "recall": 0.9862068965517241,
+        "f1": 0.9744463373083475,
+        "malware_precision": 0.9629629629629629,
+        "malware_recall": 0.9862068965517241,
+        "malware_f1": 0.9744463373083475,
+        "benign_precision": 0.9802955665024631,
+        "benign_recall": 0.9476190476190476,
+        "benign_f1": 0.9636803874092009,
+        "macro_precision": 0.9716292647327129,
+        "macro_recall": 0.9669129720853858,
+        "macro_f1": 0.9690633623587742,
+        "confusion_matrix": {
+          "tn": 199,
+          "fp": 11,
+          "fn": 4,
+          "tp": 286
+        },
+        "confusion_matrix_2x2": [
+          [
+            199,
+            11
+          ],
+          [
+            4,
+            286
+          ]
+        ],
+        "abstention_count": 4,
+        "abstention_rate": 0.008,
+        "abstentions_by_true_class": {
+          "benign": 1,
+          "malware": 3
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.944,
+          0.996
+        ],
+        "elapsed_time": 0.0748715000008815,
+        "throughput_instances_per_sec": 6678.108492471945,
+        "latency_us_per_instance": 149.743000001763,
+        "warning_count": 0,
+        "drift_count": 0,
+        "warning_positions": [],
+        "drift_positions": []
+      },
+      "active_learning": {
+        "evaluated_instances": 500,
+        "correct_predictions": 478,
+        "actual_malware_count": 290,
+        "actual_benign_count": 210,
+        "accuracy": 0.956,
+        "precision": 0.9620689655172414,
+        "recall": 0.9620689655172414,
+        "f1": 0.9620689655172414,
+        "malware_precision": 0.9620689655172414,
+        "malware_recall": 0.9620689655172414,
+        "malware_f1": 0.9620689655172414,
+        "benign_precision": 0.9476190476190476,
+        "benign_recall": 0.9476190476190476,
+        "benign_f1": 0.9476190476190476,
+        "macro_precision": 0.9548440065681445,
+        "macro_recall": 0.9548440065681445,
+        "macro_f1": 0.9548440065681445,
+        "confusion_matrix": {
+          "tn": 199,
+          "fp": 11,
+          "fn": 11,
+          "tp": 279
+        },
+        "confusion_matrix_2x2": [
+          [
+            199,
+            11
+          ],
+          [
+            11,
+            279
+          ]
+        ],
+        "abstention_count": 6,
+        "abstention_rate": 0.012,
+        "abstentions_by_true_class": {
+          "benign": 0,
+          "malware": 6
+        },
+        "abstention_policy": "incorrect",
+        "windowed_accuracies": [
+          0.94,
+          0.972
+        ],
+        "elapsed_time": 0.05709687499984284,
+        "throughput_instances_per_sec": 8757.046686029249,
+        "latency_us_per_instance": 114.19374999968568,
+        "total_stream_instances": 500,
+        "queried_instances": 53,
+        "query_rate": 0.106,
+        "label_budget_used": 53,
+        "remaining_label_budget": 97
+      }
+    }
+  }
+}

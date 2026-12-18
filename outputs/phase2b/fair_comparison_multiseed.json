@@ -1,0 +1,1056 @@
+{
+  "summary": [
+    {
+      "learner": "HoeffdingTree",
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      },
+      "accuracy": {
+        "mean": 0.5101356102461075,
+        "std": 0.05218619009963931,
+        "median": 0.47965846308387744,
+        "min": 0.47473631341034656,
+        "max": 0.5977900552486188
+      },
+      "malware_recall": {
+        "mean": 0.8796409335727109,
+        "std": 0.03680312648624232,
+        "median": 0.8560143626570915,
+        "min": 0.847935368043088,
+        "max": 0.9274685816876123
+      },
+      "macro_f1": {
+        "mean": 0.36513096691480246,
+        "std": 0.08177497388041782,
+        "median": 0.3256846706214232,
+        "min": 0.32241292961637774,
+        "max": 0.5107449054150006
+      },
+      "coverage": {
+        "mean": 0.5120642893018583,
+        "std": 0.052708398949581334,
+        "median": 0.48066298342541436,
+        "min": 0.47744851833249624,
+        "max": 0.6006027122049221
+      },
+      "abstention_rate": {
+        "mean": 0.4879357106981416,
+        "std": 0.052708398949581355,
+        "median": 0.5193370165745856,
+        "min": 0.3993972877950778,
+        "max": 0.5225514816675038
+      }
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      },
+      "accuracy": {
+        "mean": 0.9486891009542944,
+        "std": 0.017290797871776765,
+        "median": 0.9375188347564039,
+        "min": 0.9359116022099447,
+        "max": 0.9733802109492717
+      },
+      "malware_recall": {
+        "mean": 0.9966606822262118,
+        "std": 0.002262403447328319,
+        "median": 0.9974865350089767,
+        "min": 0.9931777378815081,
+        "max": 0.9987432675044884
+      },
+      "macro_f1": {
+        "mean": 0.9471312699039076,
+        "std": 0.018031372478173806,
+        "median": 0.9354240028927331,
+        "min": 0.9338751801977836,
+        "max": 0.9728193576720925
+      },
+      "coverage": {
+        "mean": 0.9998995479658463,
+        "std": 0.0,
+        "median": 0.9998995479658463,
+        "min": 0.9998995479658463,
+        "max": 0.9998995479658463
+      },
+      "abstention_rate": {
+        "mean": 0.00010045203415369163,
+        "std": 1.5152185993940876e-20,
+        "median": 0.00010045203415369161,
+        "min": 0.00010045203415369161,
+        "max": 0.00010045203415369161
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "accuracy": {
+        "mean": 0.9968658965344048,
+        "std": 0.0007257616019362569,
+        "median": 0.9966850828729282,
+        "min": 0.996082370668006,
+        "max": 0.9979909593169262
+      },
+      "malware_recall": {
+        "mean": 0.9979892280071814,
+        "std": 0.00040939871637311166,
+        "median": 0.9980251346499103,
+        "min": 0.9973070017953322,
+        "max": 0.9983842010771993
+      },
+      "macro_f1": {
+        "mean": 0.9968200486654325,
+        "std": 0.0007369550799959472,
+        "median": 0.9966365353927977,
+        "min": 0.9960240185756148,
+        "max": 0.9979620830765892
+      },
+      "coverage": {
+        "mean": 0.9991361125062783,
+        "std": 0.00015234305261782583,
+        "median": 0.9991963837267704,
+        "min": 0.9988950276243094,
+        "max": 0.9992968357609242
+      },
+      "abstention_rate": {
+        "mean": 0.0008638874937217479,
+        "std": 0.00015234305261781116,
+        "median": 0.0008036162732295329,
+        "min": 0.0007031642390758413,
+        "max": 0.0011049723756906078
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 42
+      },
+      "accuracy": {
+        "mean": 0.9968658965344048,
+        "std": 0.0007257616019362569,
+        "median": 0.9966850828729282,
+        "min": 0.996082370668006,
+        "max": 0.9979909593169262
+      },
+      "malware_recall": {
+        "mean": 0.9979892280071814,
+        "std": 0.00040939871637311166,
+        "median": 0.9980251346499103,
+        "min": 0.9973070017953322,
+        "max": 0.9983842010771993
+      },
+      "macro_f1": {
+        "mean": 0.9968200486654325,
+        "std": 0.0007369550799959472,
+        "median": 0.9966365353927977,
+        "min": 0.9960240185756148,
+        "max": 0.9979620830765892
+      },
+      "coverage": {
+        "mean": 0.9991361125062783,
+        "std": 0.00015234305261782583,
+        "median": 0.9991963837267704,
+        "min": 0.9988950276243094,
+        "max": 0.9992968357609242
+      },
+      "abstention_rate": {
+        "mean": 0.0008638874937217479,
+        "std": 0.00015234305261781116,
+        "median": 0.0008036162732295329,
+        "min": 0.0007031642390758413,
+        "max": 0.0011049723756906078
+      }
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "accuracy": {
+        "mean": 0.9948367654445003,
+        "std": 0.0008452308977584125,
+        "median": 0.9952787543947765,
+        "min": 0.9935710698141638,
+        "max": 0.9955801104972376
+      },
+      "malware_recall": {
+        "mean": 0.9972710951526033,
+        "std": 0.0011593453709847726,
+        "median": 0.9974865350089767,
+        "min": 0.9955116696588869,
+        "max": 0.9987432675044884
+      },
+      "macro_f1": {
+        "mean": 0.9947599170749182,
+        "std": 0.0008573239643445006,
+        "median": 0.9952086691481417,
+        "min": 0.9934764372336851,
+        "max": 0.9955132762036265
+      },
+      "coverage": {
+        "mean": 0.9984329482672024,
+        "std": 0.0004796518889528501,
+        "median": 0.9983927674535409,
+        "min": 0.9977900552486187,
+        "max": 0.9989954796584631
+      },
+      "abstention_rate": {
+        "mean": 0.0015670517327975892,
+        "std": 0.0004796518889528206,
+        "median": 0.0016072325464590658,
+        "min": 0.0010045203415369162,
+        "max": 0.0022099447513812156
+      }
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "n_seeds": 5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      },
+      "accuracy": {
+        "mean": 0.9959216474133601,
+        "std": 0.0007537250218906845,
+        "median": 0.9959819186338523,
+        "min": 0.994776494224008,
+        "max": 0.9966850828729282
+      },
+      "malware_recall": {
+        "mean": 0.9974865350089767,
+        "std": 0.0006219212953568577,
+        "median": 0.9976660682226212,
+        "min": 0.9964093357271095,
+        "max": 0.9980251346499103
+      },
+      "macro_f1": {
+        "mean": 0.9958617391166159,
+        "std": 0.000764891030007277,
+        "median": 0.9959227732710532,
+        "min": 0.9946998653086352,
+        "max": 0.9966365353927977
+      },
+      "coverage": {
+        "mean": 0.9985534907081869,
+        "std": 0.0006533244617381754,
+        "median": 0.9987945755901557,
+        "min": 0.9975891511803114,
+        "max": 0.9990959316926168
+      },
+      "abstention_rate": {
+        "mean": 0.0014465092918131595,
+        "std": 0.0006533244617381859,
+        "median": 0.0012054244098442994,
+        "min": 0.0009040683073832245,
+        "max": 0.002410848819688599
+      }
+    }
+  ],
+  "per_seed": [
+    {
+      "learner": "HoeffdingTree",
+      "seed": 42,
+      "accuracy": 0.47473631341034656,
+      "malware_recall": 0.847935368043088,
+      "malware_precision": 0.5187259747391543,
+      "malware_f1": 0.6436797274275979,
+      "benign_recall": 0.0006841505131128849,
+      "macro_f1": 0.32241292961637774,
+      "coverage": 0.47744851833249624,
+      "abstention_count": 5202,
+      "abstention_rate": 0.5225514816675038,
+      "confusion_matrix": {
+        "tn": 3,
+        "fp": 4382,
+        "fn": 847,
+        "tp": 4723
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "seed": 42,
+      "accuracy": 0.9375188347564039,
+      "malware_recall": 0.9987432675044884,
+      "malware_precision": 0.9004532211071544,
+      "malware_f1": 0.9470548178413347,
+      "benign_recall": 0.8597491448118586,
+      "macro_f1": 0.9354240028927331,
+      "coverage": 0.9998995479658463,
+      "abstention_count": 1,
+      "abstention_rate": 0.00010045203415369161,
+      "confusion_matrix": {
+        "tn": 3770,
+        "fp": 615,
+        "fn": 7,
+        "tp": 5563
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "seed": 42,
+      "accuracy": 0.996082370668006,
+      "malware_recall": 0.9983842010771993,
+      "malware_precision": 0.9946342335896977,
+      "malware_f1": 0.99650568945435,
+      "benign_recall": 0.9931584948688712,
+      "macro_f1": 0.9960240185756148,
+      "coverage": 0.9990959316926168,
+      "abstention_count": 9,
+      "abstention_rate": 0.0009040683073832245,
+      "confusion_matrix": {
+        "tn": 4355,
+        "fp": 30,
+        "fn": 9,
+        "tp": 5561
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "seed": 42,
+      "accuracy": 0.996082370668006,
+      "malware_recall": 0.9983842010771993,
+      "malware_precision": 0.9946342335896977,
+      "malware_f1": 0.99650568945435,
+      "benign_recall": 0.9931584948688712,
+      "macro_f1": 0.9960240185756148,
+      "coverage": 0.9990959316926168,
+      "abstention_count": 9,
+      "abstention_rate": 0.0009040683073832245,
+      "confusion_matrix": {
+        "tn": 4355,
+        "fp": 30,
+        "fn": 9,
+        "tp": 5561
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 42
+      }
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "seed": 42,
+      "accuracy": 0.9952787543947765,
+      "malware_recall": 0.9974865350089767,
+      "malware_precision": 0.9940955448201825,
+      "malware_f1": 0.9957881530603101,
+      "benign_recall": 0.9924743443557583,
+      "macro_f1": 0.9952086691481417,
+      "coverage": 0.9987945755901557,
+      "abstention_count": 12,
+      "abstention_rate": 0.0012054244098442994,
+      "confusion_matrix": {
+        "tn": 4352,
+        "fp": 33,
+        "fn": 14,
+        "tp": 5556
+      },
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      }
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "seed": 42,
+      "accuracy": 0.9959819186338523,
+      "malware_recall": 0.9976660682226212,
+      "malware_precision": 0.9951647564469914,
+      "malware_f1": 0.9964138425676886,
+      "benign_recall": 0.9938426453819841,
+      "macro_f1": 0.9959227732710532,
+      "coverage": 0.9987945755901557,
+      "abstention_count": 12,
+      "abstention_rate": 0.0012054244098442994,
+      "confusion_matrix": {
+        "tn": 4358,
+        "fp": 27,
+        "fn": 13,
+        "tp": 5557
+      },
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 42
+      }
+    },
+    {
+      "learner": "HoeffdingTree",
+      "seed": 43,
+      "accuracy": 0.47965846308387744,
+      "malware_recall": 0.8556552962298025,
+      "malware_precision": 0.5213301246991906,
+      "malware_f1": 0.6479064709081023,
+      "benign_recall": 0.0020524515393386543,
+      "macro_f1": 0.3256846706214232,
+      "coverage": 0.48066298342541436,
+      "abstention_count": 5170,
+      "abstention_rate": 0.5193370165745856,
+      "confusion_matrix": {
+        "tn": 9,
+        "fp": 4376,
+        "fn": 804,
+        "tp": 4766
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "seed": 43,
+      "accuracy": 0.9361125062782522,
+      "malware_recall": 0.9974865350089767,
+      "malware_precision": 0.8993201683392684,
+      "malware_f1": 0.9458631256384065,
+      "benign_recall": 0.8581527936145952,
+      "macro_f1": 0.9339705238581643,
+      "coverage": 0.9998995479658463,
+      "abstention_count": 1,
+      "abstention_rate": 0.00010045203415369161,
+      "confusion_matrix": {
+        "tn": 3763,
+        "fp": 622,
+        "fn": 14,
+        "tp": 5556
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "seed": 43,
+      "accuracy": 0.997086891009543,
+      "malware_recall": 0.9973070017953322,
+      "malware_precision": 0.9974860836775005,
+      "malware_f1": 0.9973965346979083,
+      "benign_recall": 0.9968072976054732,
+      "macro_f1": 0.997045092112379,
+      "coverage": 0.9988950276243094,
+      "abstention_count": 11,
+      "abstention_rate": 0.0011049723756906078,
+      "confusion_matrix": {
+        "tn": 4371,
+        "fp": 14,
+        "fn": 15,
+        "tp": 5555
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 43
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "seed": 43,
+      "accuracy": 0.997086891009543,
+      "malware_recall": 0.9973070017953322,
+      "malware_precision": 0.9974860836775005,
+      "malware_f1": 0.9973965346979083,
+      "benign_recall": 0.9968072976054732,
+      "macro_f1": 0.997045092112379,
+      "coverage": 0.9988950276243094,
+      "abstention_count": 11,
+      "abstention_rate": 0.0011049723756906078,
+      "confusion_matrix": {
+        "tn": 4371,
+        "fp": 14,
+        "fn": 15,
+        "tp": 5555
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 43
+      }
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "seed": 43,
+      "accuracy": 0.9953792064289302,
+      "malware_recall": 0.9974865350089767,
+      "malware_precision": 0.9942734430923408,
+      "malware_f1": 0.9958773973830437,
+      "benign_recall": 0.9927023945267959,
+      "macro_f1": 0.9953107279419788,
+      "coverage": 0.9981918633852336,
+      "abstention_count": 18,
+      "abstention_rate": 0.001808136614766449,
+      "confusion_matrix": {
+        "tn": 4353,
+        "fp": 32,
+        "fn": 14,
+        "tp": 5556
+      },
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 43
+      }
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "seed": 43,
+      "accuracy": 0.994776494224008,
+      "malware_recall": 0.9964093357271095,
+      "malware_precision": 0.994267287710498,
+      "malware_f1": 0.9953371592539455,
+      "benign_recall": 0.9927023945267959,
+      "macro_f1": 0.9946998653086352,
+      "coverage": 0.9975891511803114,
+      "abstention_count": 24,
+      "abstention_rate": 0.002410848819688599,
+      "confusion_matrix": {
+        "tn": 4353,
+        "fp": 32,
+        "fn": 20,
+        "tp": 5550
+      },
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 43
+      }
+    },
+    {
+      "learner": "HoeffdingTree",
+      "seed": 44,
+      "accuracy": 0.47935710698141637,
+      "malware_recall": 0.8560143626570915,
+      "malware_precision": 0.5211498524428899,
+      "malware_f1": 0.647870099870915,
+      "benign_recall": 0.0009122006841505131,
+      "macro_f1": 0.32470561437390866,
+      "coverage": 0.4803616273229533,
+      "abstention_count": 5173,
+      "abstention_rate": 0.5196383726770467,
+      "confusion_matrix": {
+        "tn": 4,
+        "fp": 4381,
+        "fn": 802,
+        "tp": 4768
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "seed": 44,
+      "accuracy": 0.9359116022099447,
+      "malware_recall": 0.9931777378815081,
+      "malware_precision": 0.9021526418786693,
+      "malware_f1": 0.9454794052298752,
+      "benign_recall": 0.863169897377423,
+      "macro_f1": 0.9338751801977836,
+      "coverage": 0.9998995479658463,
+      "abstention_count": 1,
+      "abstention_rate": 0.00010045203415369161,
+      "confusion_matrix": {
+        "tn": 3785,
+        "fp": 600,
+        "fn": 38,
+        "tp": 5532
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "seed": 44,
+      "accuracy": 0.9964841788046208,
+      "malware_recall": 0.9980251346499103,
+      "malware_precision": 0.9957012358946803,
+      "malware_f1": 0.9968618308975163,
+      "benign_recall": 0.994526795895097,
+      "macro_f1": 0.9964325141697814,
+      "coverage": 0.9991963837267704,
+      "abstention_count": 8,
+      "abstention_rate": 0.0008036162732295329,
+      "confusion_matrix": {
+        "tn": 4361,
+        "fp": 24,
+        "fn": 11,
+        "tp": 5559
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 44
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "seed": 44,
+      "accuracy": 0.9964841788046208,
+      "malware_recall": 0.9980251346499103,
+      "malware_precision": 0.9957012358946803,
+      "malware_f1": 0.9968618308975163,
+      "benign_recall": 0.994526795895097,
+      "macro_f1": 0.9964325141697814,
+      "coverage": 0.9991963837267704,
+      "abstention_count": 8,
+      "abstention_rate": 0.0008036162732295329,
+      "confusion_matrix": {
+        "tn": 4361,
+        "fp": 24,
+        "fn": 11,
+        "tp": 5559
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 44
+      }
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "seed": 44,
+      "accuracy": 0.9943746860873933,
+      "malware_recall": 0.9971274685816877,
+      "malware_precision": 0.992849481587415,
+      "malware_f1": 0.9949838767466858,
+      "benign_recall": 0.9908779931584949,
+      "macro_f1": 0.9942904748471595,
+      "coverage": 0.9977900552486187,
+      "abstention_count": 22,
+      "abstention_rate": 0.0022099447513812156,
+      "confusion_matrix": {
+        "tn": 4345,
+        "fp": 40,
+        "fn": 16,
+        "tp": 5554
+      },
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 44
+      }
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "seed": 44,
+      "accuracy": 0.9964841788046208,
+      "malware_recall": 0.9976660682226212,
+      "malware_precision": 0.9960566409750852,
+      "malware_f1": 0.9968607049959637,
+      "benign_recall": 0.9949828962371722,
+      "macro_f1": 0.9964328636268485,
+      "coverage": 0.9981918633852336,
+      "abstention_count": 18,
+      "abstention_rate": 0.001808136614766449,
+      "confusion_matrix": {
+        "tn": 4363,
+        "fp": 22,
+        "fn": 13,
+        "tp": 5557
+      },
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 44
+      }
+    },
+    {
+      "learner": "HoeffdingTree",
+      "seed": 45,
+      "accuracy": 0.5191361125062782,
+      "malware_recall": 0.9274685816876123,
+      "malware_precision": 0.5409990574929312,
+      "malware_f1": 0.6833785303260798,
+      "benign_recall": 0.00045610034207525655,
+      "macro_f1": 0.342106714547302,
+      "coverage": 0.5212456052235058,
+      "abstention_count": 4766,
+      "abstention_rate": 0.47875439477649423,
+      "confusion_matrix": {
+        "tn": 2,
+        "fp": 4383,
+        "fn": 404,
+        "tp": 5166
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "seed": 45,
+      "accuracy": 0.9733802109492717,
+      "malware_recall": 0.9982046678635548,
+      "malware_precision": 0.9561478933791917,
+      "malware_f1": 0.9767237593324549,
+      "benign_recall": 0.9418472063854048,
+      "macro_f1": 0.9728193576720925,
+      "coverage": 0.9998995479658463,
+      "abstention_count": 1,
+      "abstention_rate": 0.00010045203415369161,
+      "confusion_matrix": {
+        "tn": 4130,
+        "fp": 255,
+        "fn": 10,
+        "tp": 5560
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "seed": 45,
+      "accuracy": 0.9979909593169262,
+      "malware_recall": 0.9982046678635548,
+      "malware_precision": 0.9982046678635548,
+      "malware_f1": 0.9982046678635548,
+      "benign_recall": 0.9977194982896237,
+      "macro_f1": 0.9979620830765892,
+      "coverage": 0.9992968357609242,
+      "abstention_count": 7,
+      "abstention_rate": 0.0007031642390758413,
+      "confusion_matrix": {
+        "tn": 4375,
+        "fp": 10,
+        "fn": 10,
+        "tp": 5560
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 45
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "seed": 45,
+      "accuracy": 0.9979909593169262,
+      "malware_recall": 0.9982046678635548,
+      "malware_precision": 0.9982046678635548,
+      "malware_f1": 0.9982046678635548,
+      "benign_recall": 0.9977194982896237,
+      "macro_f1": 0.9979620830765892,
+      "coverage": 0.9992968357609242,
+      "abstention_count": 7,
+      "abstention_rate": 0.0007031642390758413,
+      "confusion_matrix": {
+        "tn": 4375,
+        "fp": 10,
+        "fn": 10,
+        "tp": 5560
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 45
+      }
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "seed": 45,
+      "accuracy": 0.9955801104972376,
+      "malware_recall": 0.9987432675044884,
+      "malware_precision": 0.9933928571428572,
+      "malware_f1": 0.9960608773500447,
+      "benign_recall": 0.9915621436716078,
+      "macro_f1": 0.9955132762036265,
+      "coverage": 0.9989954796584631,
+      "abstention_count": 10,
+      "abstention_rate": 0.0010045203415369162,
+      "confusion_matrix": {
+        "tn": 4348,
+        "fp": 37,
+        "fn": 7,
+        "tp": 5563
+      },
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 45
+      }
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "seed": 45,
+      "accuracy": 0.9966850828729282,
+      "malware_recall": 0.9980251346499103,
+      "malware_precision": 0.9960580541121663,
+      "malware_f1": 0.9970406241592683,
+      "benign_recall": 0.9949828962371722,
+      "macro_f1": 0.9966365353927977,
+      "coverage": 0.9990959316926168,
+      "abstention_count": 9,
+      "abstention_rate": 0.0009040683073832245,
+      "confusion_matrix": {
+        "tn": 4363,
+        "fp": 22,
+        "fn": 11,
+        "tp": 5559
+      },
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 45
+      }
+    },
+    {
+      "learner": "HoeffdingTree",
+      "seed": 46,
+      "accuracy": 0.5977900552486188,
+      "malware_recall": 0.9111310592459605,
+      "malware_precision": 0.5912162162162162,
+      "malware_f1": 0.7171117705242334,
+      "benign_recall": 0.19977194982896238,
+      "macro_f1": 0.5107449054150006,
+      "coverage": 0.6006027122049221,
+      "abstention_count": 3976,
+      "abstention_rate": 0.3993972877950778,
+      "confusion_matrix": {
+        "tn": 876,
+        "fp": 3509,
+        "fn": 495,
+        "tp": 5075
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "NaiveBayesAdaptive",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "HoeffdingTree_MajorityClass",
+      "seed": 46,
+      "accuracy": 0.9605223505775992,
+      "malware_recall": 0.9956912028725314,
+      "malware_precision": 0.9376162299239222,
+      "malware_f1": 0.9657814540705267,
+      "benign_recall": 0.9158494868871152,
+      "macro_f1": 0.9595672848987649,
+      "coverage": 0.9998995479658463,
+      "abstention_count": 1,
+      "abstention_rate": 0.00010045203415369161,
+      "confusion_matrix": {
+        "tn": 4016,
+        "fp": 369,
+        "fn": 24,
+        "tp": 5546
+      },
+      "configuration": {
+        "classifier": "HoeffdingTree",
+        "leaf_prediction": "MajorityClass",
+        "random_seed": 0
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_1core",
+      "seed": 46,
+      "accuracy": 0.9966850828729282,
+      "malware_recall": 0.9980251346499103,
+      "malware_precision": 0.9960580541121663,
+      "malware_f1": 0.9970406241592683,
+      "benign_recall": 0.9949828962371722,
+      "macro_f1": 0.9966365353927977,
+      "coverage": 0.9991963837267704,
+      "abstention_count": 8,
+      "abstention_rate": 0.0008036162732295329,
+      "confusion_matrix": {
+        "tn": 4363,
+        "fp": 22,
+        "fn": 11,
+        "tp": 5559
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 46
+      }
+    },
+    {
+      "learner": "AdaptiveRandomForest_15_4core",
+      "seed": 46,
+      "accuracy": 0.9966850828729282,
+      "malware_recall": 0.9980251346499103,
+      "malware_precision": 0.9960580541121663,
+      "malware_f1": 0.9970406241592683,
+      "benign_recall": 0.9949828962371722,
+      "macro_f1": 0.9966365353927977,
+      "coverage": 0.9991963837267704,
+      "abstention_count": 8,
+      "abstention_rate": 0.0008036162732295329,
+      "confusion_matrix": {
+        "tn": 4363,
+        "fp": 22,
+        "fn": 11,
+        "tp": 5559
+      },
+      "configuration": {
+        "classifier": "AdaptiveRandomForestClassifier",
+        "ensemble_size": 15,
+        "number_of_jobs": 4,
+        "random_seed": 46
+      }
+    },
+    {
+      "learner": "OnlineBagging_15_1core",
+      "seed": 46,
+      "accuracy": 0.9935710698141638,
+      "malware_recall": 0.9955116696588869,
+      "malware_precision": 0.9930157593123209,
+      "malware_f1": 0.9942621481083019,
+      "benign_recall": 0.9911060433295324,
+      "macro_f1": 0.9934764372336851,
+      "coverage": 0.9983927674535409,
+      "abstention_count": 16,
+      "abstention_rate": 0.0016072325464590658,
+      "confusion_matrix": {
+        "tn": 4346,
+        "fp": 39,
+        "fn": 25,
+        "tp": 5545
+      },
+      "configuration": {
+        "classifier": "OnlineBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 46
+      }
+    },
+    {
+      "learner": "LeveragingBagging_15_1core",
+      "seed": 46,
+      "accuracy": 0.9956805625313913,
+      "malware_recall": 0.9976660682226212,
+      "malware_precision": 0.9946303919813854,
+      "malware_f1": 0.9961459173612979,
+      "benign_recall": 0.9931584948688712,
+      "macro_f1": 0.995616657983745,
+      "coverage": 0.9990959316926168,
+      "abstention_count": 9,
+      "abstention_rate": 0.0009040683073832245,
+      "confusion_matrix": {
+        "tn": 4355,
+        "fp": 30,
+        "fn": 13,
+        "tp": 5557
+      },
+      "configuration": {
+        "classifier": "LeveragingBagging",
+        "ensemble_size": 15,
+        "number_of_jobs": 1,
+        "random_seed": 46
+      }
+    }
+  ]
+}

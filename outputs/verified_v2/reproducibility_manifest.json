@@ -1,0 +1,147 @@
+{
+  "generated_utc": "2026-12-17T10:02:25.878029+00:00",
+  "git": {
+    "branch": "research-audit-fixes",
+    "head_commit": "8a86578d8bc993d60cb1225834673912f73649c3",
+    "working_tree_status": [
+      "M 10_capymoa_streaming.py",
+      " M outputs/online_streaming_active_learning_results.json",
+      " M outputs/online_streaming_replay_results.json",
+      " M run_experiments.py",
+      "?? CIC_MalMem2022_Online_Streaming_Academic_Report_FINAL.pdf",
+      "?? CIC_MalMem2022_Online_Streaming_Final_PDF_Audit.pdf",
+      "?? a_clean_infographic_diagram_on_a_white_background.png",
+      "?? diagnostics/",
+      "?? metrics_utils.py",
+      "?? outputs/adwin_clock_experiment_plots/",
+      "?? outputs/authoritative_experimental_results.csv",
+      "?? outputs/authoritative_experimental_results.json",
+      "?? outputs/authoritative_results_summary.md",
+      "?? outputs/diff_calculations.json",
+      "?? outputs/final_figures/",
+      "?? outputs/final_results_table.csv",
+      "?? outputs/final_results_table.md",
+      "?? outputs/nn_experiment_plots/",
+      "?? outputs/nn_pytorch_experiment_plots/",
+      "?? outputs/online_streaming_adwin_clock_experiment_results.json",
+      "?? outputs/online_streaming_adwin_clock_experiment_summary.csv",
+      "?? outputs/online_streaming_nn_experiment_results.json",
+      "?? outputs/online_streaming_nn_experiment_summary.csv",
+      "?? outputs/online_streaming_nn_pso_corrected_results.json",
+      "?? outputs/online_streaming_nn_pso_corrected_summary.csv",
+      "?? outputs/online_streaming_nn_pso_results.json",
+      "?? outputs/online_streaming_nn_pso_summary.csv",
+      "?? outputs/online_streaming_nn_pytorch_experiment_results.json",
+      "?? outputs/online_streaming_nn_pytorch_experiment_summary.csv",
+      "?? outputs/online_streaming_window_experiment_results.json",
+      "?? outputs/online_streaming_window_experiment_summary.csv",
+      "?? outputs/verified_v2/",
+      "?? outputs/window_experiment_plots/",
+      "?? patch_file.py",
+      "?? run_adwin_clock_experiment.py",
+      "?? run_nn_experiment.py",
+      "?? run_nn_pytorch_experiment.py",
+      "?? run_pso_optimization.py",
+      "?? run_window_experiment.py",
+      "?? tests/"
+    ]
+  },
+  "environment": {
+    "python_version": "3.11.15",
+    "python_executable": "/opt/homebrew/opt/python@3.11/bin/python3.11",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "capymoa_version": "0.13.0",
+    "numpy_version": "2.4.6",
+    "pandas_version": "2.3.3",
+    "scikit_learn_version": "1.9.0",
+    "java_home": "/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home",
+    "java_version": "openjdk version \"21.0.11\" 2026-04-21 LTS | OpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS) | OpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)"
+  },
+  "dataset_artefacts": {
+    "cleaned_dataset.csv": {
+      "path": "/Users/chaithanyahegde/Downloads/Final offline cicmalmem/cleaned_dataset.csv",
+      "size_bytes": 19703367,
+      "sha256": "313d8df17eee75da8a4426a7d4a730a5659baa8002d7e7d01c8612c7b040221f",
+      "md5": "67a50c42228f63248d303d0206f1d58b"
+    },
+    "feature_schema (1).json": {
+      "path": "/Users/chaithanyahegde/Downloads/Final offline cicmalmem/feature_schema (1).json",
+      "size_bytes": 1053,
+      "sha256": "555ccd911c38687a0e4bd5b7b5453b4a04debbe2ba8d25fd5ccebad0b0fe6c71",
+      "md5": "b4081d7b9f3977936c9a556ace926ed8"
+    },
+    "test_indices (2).npy": {
+      "path": "/Users/chaithanyahegde/Downloads/Final offline cicmalmem/test_indices (2).npy",
+      "size_bytes": 79768,
+      "sha256": "14f3be1d54641e8bdf63384772676fe72877f24bede10e01ef29aaa5a2c81ee7",
+      "md5": "973cb2bab65cc22dc06b206e7b8ab823"
+    }
+  },
+  "execution_commands": {
+    "unit_tests": "/opt/homebrew/bin/python3.11 -m pytest /Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/tests/test_metrics_and_evaluators.py -v --rootdir=/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming -p no:cacheprovider",
+    "primary_experiments": "HANDOFF_DIR=\"/Users/chaithanyahegde/Downloads/Final offline cicmalmem\" /opt/homebrew/bin/python3.11 /Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/run_experiments.py --experiment all --output-dir /Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2",
+    "report_generator": "HANDOFF_DIR=\"/Users/chaithanyahegde/Downloads/Final offline cicmalmem\" /opt/homebrew/bin/python3.11 /Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/diagnostics/generate_phase2_verified_report.py"
+  },
+  "verified_outputs": {
+    "consolidated_verified_results.csv": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/consolidated_verified_results.csv",
+      "size_bytes": 13143,
+      "sha256": "f5f33c42abe45a4dc7212e49df4ed86e7acd682a73d091616a78011502c2ee15",
+      "md5": "2e87a429c39d3c0053300be16ae36b13"
+    },
+    "consolidated_verified_results.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/consolidated_verified_results.json",
+      "size_bytes": 29101,
+      "sha256": "635c7695c2e7b4430a66c31e6a6e67b9e1099f857a25db2b0da800e2228499c7",
+      "md5": "eaa8e2ababd1f0ed96bca73ea53c4ae9"
+    },
+    "online_streaming_active_learning_results.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/online_streaming_active_learning_results.json",
+      "size_bytes": 15532,
+      "sha256": "a5e8619a96c02eadd29ae19ac882d9df4c837761eaa16922992d574fbf195907",
+      "md5": "410823b8cfc420a8254f0fcdf85df0c1"
+    },
+    "online_streaming_drift_results.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/online_streaming_drift_results.json",
+      "size_bytes": 15099,
+      "sha256": "627b4c88bc317e4ab25cd22f727fc81f953e1436cf838a03bea80da45f68c78f",
+      "md5": "12d9864e3a76f56e7fb49a529171ced4"
+    },
+    "online_streaming_parallel_ensembles_results.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/online_streaming_parallel_ensembles_results.json",
+      "size_bytes": 7182,
+      "sha256": "846ecdf534a7430ec041def041b10b64790fea343f0ee36e7846acde0d260e66",
+      "md5": "fc53545a90c6660281bca3657688edf3"
+    },
+    "online_streaming_replay_results.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/online_streaming_replay_results.json",
+      "size_bytes": 15297,
+      "sha256": "de78522d732fada4888fc734e63c8ae6f2ec3f5afd2440f81562bff3624da7b7",
+      "md5": "5d4f5223c9e21c67b7238ad535e73ba5"
+    },
+    "online_streaming_results.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/online_streaming_results.json",
+      "size_bytes": 14296,
+      "sha256": "fed0c2c3a82ad18f6c887be14b7a60244bb933e70c23e094979a5ff95e2768e7",
+      "md5": "2f24d01dad77ffc8565a2dfc5c763f18"
+    },
+    "phase1_evaluator_smoke_test.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/phase1_evaluator_smoke_test.json",
+      "size_bytes": 18641,
+      "sha256": "6c43edfc46bb799787cdb7f6bb1e19d10da1ff8ce63bc70bcf5f2d64399383b1",
+      "md5": "cfda7e8d759cf44fa136b456f487af13"
+    },
+    "phase1_ht_diagnostic.json": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/phase1_ht_diagnostic.json",
+      "size_bytes": 18110,
+      "sha256": "81577db76161f4234c0ce6e96c30b20aa200580b456550e9b14ec81fc788bc85",
+      "md5": "4e3102f10b34fd0868d52d3e2031eb3f"
+    },
+    "phase2_verification_report.md": {
+      "path": "/Users/chaithanyahegde/CIC-MalMem2022-Online-Streaming/outputs/verified_v2/phase2_verification_report.md",
+      "size_bytes": 10072,
+      "sha256": "e4ea09281a63558218282a652308c62fd456859f89cb7f5674dab525233d65c8",
+      "md5": "d2464f97f189f66a4690efd5482c4194"
+    }
+  }
+}
