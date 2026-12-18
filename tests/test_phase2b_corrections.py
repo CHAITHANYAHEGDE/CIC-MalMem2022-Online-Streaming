@@ -9,6 +9,7 @@ Unit and integration tests for Phase 2B scientific validity corrections:
 
 from __future__ import annotations
 
+import json
 import os
 import sys
 from importlib.machinery import SourceFileLoader
@@ -261,7 +262,19 @@ def test_decomposed_timing_fields_and_clock_zero_based_convention():
     assert "replay_train_time_sec" in r_rep
     assert "query_decision_time_sec" in r_al
 
-    clk_exp = SourceFileLoader(
-        "clk_p2b_test", os.path.join(REPO_DIR, "run_adwin_clock_experiment.py")
-    ).load_module()
-    assert clk_exp.FROZEN_BASELINE["HoeffdingTree"]["drift_positions"] == [127]
+    boundary_labels = [0, 1] * 65
+    boundary_probas = [[0.9, 0.1]] * 130
+    r_boundary = PrequentialDriftEvaluator(
+        ConceptDriftDetector(_ToggleChangeDetector(trigger_at={0, 127}), reset_on_drift=False),
+        window_size=50,
+    ).evaluate(_MockStream(boundary_labels), _ProbaScheduleLearner(boundary_probas))
+    assert r_boundary["drift_positions"] == [0, 127]
+    assert r_boundary["drift_count"] == 2
+    assert r_boundary["index_convention"] == "0-based"
+
+    drift_json_path = os.path.join(REPO_DIR, "outputs", "verified_v2", "online_streaming_drift_results.json")
+    with open(drift_json_path, "r") as f:
+        drift_data = json.load(f)
+    assert drift_data["HoeffdingTree"]["drift_positions"] == [127]
+    assert drift_data["HoeffdingTree"]["drift_count"] == 1
+    assert drift_data["HoeffdingTree"]["drift_configuration"]["index_convention"] == "0-based"

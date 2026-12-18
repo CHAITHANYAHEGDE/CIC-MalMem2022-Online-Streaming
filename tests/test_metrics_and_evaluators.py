@@ -381,17 +381,26 @@ def test_runner_legacy_guard_and_standalone_script_migration():
     with pytest.raises(PermissionError, match="Refusing to write directly"):
         run_exp.resolve_output_dir(os.path.join(REPO_DIR, "outputs"), allow_overwrite_legacy=False)
 
+    legacy_allowed = run_exp.resolve_output_dir(
+        os.path.join(REPO_DIR, "outputs"), allow_overwrite_legacy=True
+    )
+    assert legacy_allowed == os.path.abspath(os.path.join(REPO_DIR, "outputs"))
+
     verified_out = run_exp.resolve_output_dir(os.path.join(REPO_DIR, "outputs", "verified_v2"))
     assert verified_out.endswith(os.path.join("outputs", "verified_v2"))
+    assert verified_out == os.path.abspath(run_exp.DEFAULT_OUTPUT_DIR)
 
-    win_exp = SourceFileLoader(
-        "win_exp_under_test", os.path.join(REPO_DIR, "run_window_experiment.py")
-    ).load_module()
-    assert win_exp.compute_classification_metrics is compute_classification_metrics
-    assert win_exp.OUTPUT_DIR.endswith(os.path.join("outputs", "verified_v2"))
+    assert _capy.compute_classification_metrics is compute_classification_metrics
 
-    clk_exp = SourceFileLoader(
-        "clk_exp_under_test", os.path.join(REPO_DIR, "run_adwin_clock_experiment.py")
+    p1_mod = SourceFileLoader(
+        "p1_diag_under_test",
+        os.path.join(REPO_DIR, "diagnostics", "phase1_diagnostic_and_smoke.py"),
     ).load_module()
-    assert clk_exp.compute_classification_metrics is compute_classification_metrics
-    assert clk_exp.OUTPUT_DIR.endswith(os.path.join("outputs", "verified_v2"))
+    assert p1_mod.compute_classification_metrics is compute_classification_metrics
+
+    sens_mod = SourceFileLoader(
+        "sens_study_under_test",
+        os.path.join(REPO_DIR, "diagnostics", "run_sensitivity_study.py"),
+    ).load_module()
+    assert sens_mod.compute_classification_metrics is compute_classification_metrics
+    assert sens_mod.OUT_DIR.endswith(os.path.join("outputs", "sensitivity_study"))
